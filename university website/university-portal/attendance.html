@@ -82,7 +82,7 @@
           </div>
           <div class="table-responsive">
             <table class="data-table">
-              <thead><tr><th>Date</th><th>Course</th><th>Session Type</th><th>Instructor</th><th>Status</th></tr></thead>
+              <thead><tr><th>Data</th><th>Disciplina</th><th>Tipo de Aula</th><th>Docente</th><th>Estado</th></tr></thead>
               <tbody id="att-history-body"></tbody>
             </table>
           </div>
@@ -131,11 +131,11 @@
       window.PortalCharts.renderLineChart('attTrendChart', ['Sep', 'Oct', 'Nov', 'Dec'], [95, 92, 89, pct], 'Attendance %');
 
       const history = [
-        { date: '2026-12-26', course: 'CS-301 • Data Structures', type: 'Lecture', prof: 'Dr. Marcus Sterling', status: 'Present' },
-        { date: '2026-12-25', course: 'CS-320 • Operating Systems', type: 'Lab', prof: 'Prof. Linnea Thorne', status: 'Present' },
-        { date: '2026-12-24', course: 'MATH-240 • Linear Algebra', type: 'Lecture', prof: 'Dr. Helena Wu', status: 'Absent' },
-        { date: '2026-12-23', course: 'CS-345 • Database Systems', type: 'Lecture', prof: 'Dr. Aris Patel', status: 'Present' },
-        { date: '2026-12-22', course: 'ENG-210 • Tech Communication', type: 'Seminar', prof: 'Prof. Julian Brooks', status: 'Present' }
+        { date: '2026-12-26', course: 'CS-301 • Estruturas de Dados', type: 'Teórica', prof: 'Dr. Marcus Sterling', status: 'Presente' },
+        { date: '2026-12-25', course: 'CS-320 • Sistemas Operativos', type: 'Prática', prof: 'Prof. Linnea Thorne', status: 'Presente' },
+        { date: '2026-12-24', course: 'MATH-240 • Álgebra Linear', type: 'Teórica', prof: 'Dr. Helena Wu', status: 'Falta' },
+        { date: '2026-12-23', course: 'CS-345 • Bases de Dados', type: 'Teórica', prof: 'Dr. Aris Patel', status: 'Presente' },
+        { date: '2026-12-22', course: 'ENG-210 • Comunicação Técnica', type: 'Seminário', prof: 'Prof. Julian Brooks', status: 'Presente' }
       ];
 
       document.getElementById('att-history-body').innerHTML = history.map(h => `
@@ -144,7 +144,7 @@
           <td><strong>${h.course}</strong></td>
           <td>${h.type}</td>
           <td>${h.prof}</td>
-          <td><span class="badge ${h.status === 'Present' ? 'badge-success' : 'badge-danger'}">${h.status}</span></td>
+          <td><span class="badge ${h.status === 'Presente' ? 'badge-success' : 'badge-danger'}">${h.status}</span></td>
         </tr>
       `).join('');
 

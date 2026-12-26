@@ -46,8 +46,8 @@
       </div>
       <div class="modal-body" id="modal-course-body"></div>
       <div class="modal-footer">
-        <button class="btn btn-secondary" data-close-modal="course-detail-modal">Close</button>
-        <a href="assignments.html" class="btn btn-primary">View Course Assignments</a>
+        <button class="btn btn-secondary" data-close-modal="course-detail-modal" data-i18n="close">Fechar</button>
+        <a href="assignments.html" class="btn btn-primary" data-i18n="view_course_asg">Ver Trabalhos da Disciplina</a>
       </div>
     </div>
   </div>
@@ -92,14 +92,14 @@
                 <p class="text-sm text-muted" style="flex:1;">${c.description}</p>
                 <div>
                   <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:6px;">
-                    <span class="text-muted">Syllabus Progress</span>
+                    <span class="text-muted">Progresso do Programa</span>
                     <strong>${c.progress}%</strong>
                   </div>
                   <div class="progress-track"><div class="progress-fill" style="width:${c.progress}%;background:${c.color};"></div></div>
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border-subtle);">
-                  <span class="text-xs text-muted">${asgCount} Assignments</span>
-                  <button class="btn btn-secondary btn-sm view-course-btn" data-code="${c.code}">Course Details</button>
+                  <span class="text-xs text-muted">${asgCount} Trabalhos</span>
+                  <button class="btn btn-secondary btn-sm view-course-btn" data-code="${c.code}">Detalhes</button>
                 </div>
               </div>
             </article>
@@ -116,10 +116,10 @@
               <div class="stack-20" style="gap:12px;">
                 <p class="text-sm">${course.description}</p>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;background:var(--bg-surface-subtle);border-radius:12px;">
-                  <div><div class="text-xs text-muted">Instructor</div><strong>${course.professor}</strong></div>
-                  <div><div class="text-xs text-muted">Classroom</div><strong>${course.room}</strong></div>
-                  <div><div class="text-xs text-muted">Schedule</div><strong>${course.schedule}</strong></div>
-                  <div><div class="text-xs text-muted">Current Grade</div><strong>${course.grade} (${course.score}%)</strong></div>
+                  <div><div class="text-xs text-muted">Docente</div><strong>${course.professor}</strong></div>
+                  <div><div class="text-xs text-muted">Sala</div><strong>${course.room}</strong></div>
+                  <div><div class="text-xs text-muted">Horário</div><strong>${course.schedule}</strong></div>
+                  <div><div class="text-xs text-muted">Classificação Atual</div><strong>${course.grade} (${course.score}%)</strong></div>
                 </div>
               </div>
             `;

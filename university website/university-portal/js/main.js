@@ -2,18 +2,18 @@
    UNIVERSITY PORTAL — Shared Mock Data, State & Utilities
    ========================================================================== */
 
-const PORTAL_DATA_KEY = 'up_portal_data_v1';
+const PORTAL_DATA_KEY = 'up_portal_data_v2';
 const THEME_KEY = 'up_theme_v1';
 
 const DEFAULT_PORTAL_DATA = {
   student: {
     gpa: 3.84,
     gpaHistory: [3.55, 3.64, 3.72, 3.79, 3.84],
-    semesters: ['Fall 2024', 'Spring 2025', 'Summer 2025', 'Fall 2025', 'Spring 2026'],
+    semesters: ['Outono 2024', 'Primavera 2025', 'Verão 2025', 'Outono 2025', 'Primavera 2026'],
     courses: [
       {
         code: 'CS-301',
-        name: 'Data Structures & Algorithms',
+        name: 'Estruturas de Dados e Algoritmos',
         professor: 'Dr. Marcus Sterling',
         credits: 4,
         progress: 78,
@@ -21,14 +21,14 @@ const DEFAULT_PORTAL_DATA = {
         score: 93,
         attendanceAttended: 26,
         attendanceTotal: 28,
-        room: 'Gates Hall 204',
-        schedule: 'Mon, Wed • 09:00 - 10:30',
+        room: 'Edifício Gates 204',
+        schedule: 'Seg, Qua • 09:00 - 10:30',
         color: '#526BFF',
-        description: 'Advanced tree structures, graph algorithms, dynamic programming, and amortized complexity analysis.'
+        description: 'Estruturas em árvore avançadas, algoritmos de grafos, programação dinâmica e análise de complexidade amortizada.'
       },
       {
         code: 'CS-320',
-        name: 'Operating Systems',
+        name: 'Sistemas Operativos',
         professor: 'Prof. Linnea Thorne',
         credits: 4,
         progress: 72,
@@ -36,14 +36,14 @@ const DEFAULT_PORTAL_DATA = {
         score: 90,
         attendanceAttended: 24,
         attendanceTotal: 27,
-        room: 'Turing Lab 102',
-        schedule: 'Tue, Thu • 10:45 - 12:15',
+        room: 'Lab. Turing 102',
+        schedule: 'Ter, Qui • 10:45 - 12:15',
         color: '#7958E8',
-        description: 'Process scheduling, concurrency, virtual memory management, file systems, and kernel architecture.'
+        description: 'Escalonamento de processos, concorrência, gestão de memória virtual, sistemas de ficheiros e arquitetura do núcleo.'
       },
       {
         code: 'CS-345',
-        name: 'Database Management Systems',
+        name: 'Sistemas de Bases de Dados',
         professor: 'Dr. Aris Patel',
         credits: 3,
         progress: 85,
@@ -51,14 +51,14 @@ const DEFAULT_PORTAL_DATA = {
         score: 95,
         attendanceAttended: 22,
         attendanceTotal: 23,
-        room: 'Innovation Hub 305',
-        schedule: 'Mon, Fri • 13:30 - 15:00',
+        room: 'Polo de Inovação 305',
+        schedule: 'Seg, Sex • 13:30 - 15:00',
         color: '#12B76A',
-        description: 'Relational algebra, SQL optimization, transaction isolation, indexing, and distributed storage engines.'
+        description: 'Álgebra relacional, otimização SQL, isolamento de transações, indexação e motores de armazenamento distribuídos.'
       },
       {
         code: 'MATH-240',
-        name: 'Linear Algebra & Optimization',
+        name: 'Álgebra Linear e Otimização',
         professor: 'Dr. Helena Wu',
         credits: 3,
         progress: 68,
@@ -66,14 +66,14 @@ const DEFAULT_PORTAL_DATA = {
         score: 87,
         attendanceAttended: 20,
         attendanceTotal: 24,
-        room: 'Euler Hall 118',
-        schedule: 'Wed, Fri • 11:00 - 12:30',
+        room: 'Edifício Euler 118',
+        schedule: 'Qua, Sex • 11:00 - 12:30',
         color: '#F79009',
-        description: 'Vector spaces, eigenvalues, SVD, convex optimization, and numerical linear algebra applications.'
+        description: 'Espaços vetoriais, valores próprios, SVD, otimização convexa e aplicações de álgebra linear numérica.'
       },
       {
         code: 'ENG-210',
-        name: 'Technical Communication',
+        name: 'Comunicação Técnica',
         professor: 'Prof. Julian Brooks',
         credits: 2,
         progress: 90,
@@ -81,72 +81,72 @@ const DEFAULT_PORTAL_DATA = {
         score: 96,
         attendanceAttended: 16,
         attendanceTotal: 16,
-        room: 'Humanities 201',
-        schedule: 'Thu • 14:00 - 15:30',
+        room: 'Humanidades 201',
+        schedule: 'Qui • 14:00 - 15:30',
         color: '#0BA5EC',
-        description: 'Research writing, technical documentation, engineering proposals, and executive presentations.'
+        description: 'Redação científica, documentação técnica, propostas de engenharia e apresentações executivas.'
       }
     ],
     assignments: [
       {
         id: 'ASG-101',
-        title: 'Red-Black Tree & Graph Traversal Lab',
+        title: 'Laboratório de Árvores Rubro-Negras e Grafos',
         courseCode: 'CS-301',
-        courseName: 'Data Structures & Algorithms',
+        courseName: 'Estruturas de Dados e Algoritmos',
         dueDate: '2026-12-30',
         priority: 'high',
         status: 'pending',
-        description: 'Implement a balanced Red-Black tree and Dijkstra shortest-path solver with unit benchmarks.',
+        description: 'Implementar uma árvore Rubro-Negra balanceada e um algoritmo de caminho mais curto de Dijkstra com testes de desempenho.',
         submittedAt: null,
         submissionNote: ''
       },
       {
         id: 'ASG-102',
-        title: 'POSIX Thread Synchronization',
+        title: 'Sincronização de Threads POSIX',
         courseCode: 'CS-320',
-        courseName: 'Operating Systems',
+        courseName: 'Sistemas Operativos',
         dueDate: '2027-01-03',
         priority: 'high',
         status: 'pending',
-        description: 'Build a deadlock-free producer-consumer scheduler using mutexes and condition variables.',
+        description: 'Construir um escalonador produtor-consumidor sem bloqueios mútuos usando mutexes e variáveis de condição.',
         submittedAt: null,
         submissionNote: ''
       },
       {
         id: 'ASG-103',
-        title: 'Query Planner & B+ Tree Indexing',
+        title: 'Plano de Execução e Indexação B+ Tree',
         courseCode: 'CS-345',
-        courseName: 'Database Management Systems',
+        courseName: 'Sistemas de Bases de Dados',
         dueDate: '2027-01-07',
         priority: 'medium',
         status: 'pending',
-        description: 'Analyze query execution plans and benchmark B+ tree index lookups on 1M synthetic records.',
+        description: 'Analisar planos de execução de consultas e medir pesquisas em índices B+ sobre 1M de registos sintéticos.',
         submittedAt: null,
         submissionNote: ''
       },
       {
         id: 'ASG-104',
-        title: 'Singular Value Decomposition Essay',
+        title: 'Relatório de Decomposição em Valores Singulares',
         courseCode: 'MATH-240',
-        courseName: 'Linear Algebra & Optimization',
+        courseName: 'Álgebra Linear e Otimização',
         dueDate: '2026-12-18',
         priority: 'low',
         status: 'submitted',
-        description: 'Apply SVD for low-rank image compression and report Frobenius norm reconstruction error.',
+        description: 'Aplicar SVD para compressão de imagem de baixo posto e apresentar o erro de reconstrução pela norma de Frobenius.',
         submittedAt: '2026-12-17',
-        submissionNote: 'Uploaded PDF report and Python notebook.'
+        submissionNote: 'Relatório em PDF e notebook Python submetidos.'
       },
       {
         id: 'ASG-105',
-        title: 'System Architecture Whitepaper',
+        title: 'Documento Técnico de Arquitetura de Sistemas',
         courseCode: 'ENG-210',
-        courseName: 'Technical Communication',
+        courseName: 'Comunicação Técnica',
         dueDate: '2026-12-12',
         priority: 'medium',
         status: 'submitted',
-        description: 'Draft a 6-page technical architecture specification for a campus-wide identity platform.',
+        description: 'Redigir uma especificação técnica de 6 páginas para uma plataforma universitária de identidade digital.',
         submittedAt: '2026-12-11',
-        submissionNote: 'Final PDF submitted.'
+        submissionNote: 'PDF final submetido.'
       }
     ],
     fees: {
@@ -154,125 +154,125 @@ const DEFAULT_PORTAL_DATA = {
       amountPaid: 14200,
       nextDueDate: '2027-01-15',
       transactions: [
-        { id: 'INV-2026-089', date: '2026-08-20', desc: 'Fall/Spring Tuition Installment #1', amount: 9500, method: 'ACH Bank Transfer', status: 'paid' },
-        { id: 'INV-2026-142', date: '2026-10-15', desc: 'Laboratory & Computing Fee', amount: 1200, method: 'Visa •••• 4821', status: 'paid' },
-        { id: 'INV-2026-210', date: '2026-11-28', desc: 'Tuition Installment #2', amount: 3500, method: 'ACH Bank Transfer', status: 'paid' },
-        { id: 'INV-2026-304', date: '2027-01-15', desc: 'Spring 2026 Final Balance', amount: 4300, method: 'Pending', status: 'pending' }
+        { id: 'INV-2026-089', date: '2026-08-20', desc: 'Propina Outono/Primavera — Prestação #1', amount: 9500, method: 'Transferência Bancária', status: 'paid' },
+        { id: 'INV-2026-142', date: '2026-10-15', desc: 'Taxa de Laboratório e Computação', amount: 1200, method: 'Visa •••• 4821', status: 'paid' },
+        { id: 'INV-2026-210', date: '2026-11-28', desc: 'Propina — Prestação #2', amount: 3500, method: 'Transferência Bancária', status: 'paid' },
+        { id: 'INV-2026-304', date: '2027-01-15', desc: 'Saldo Final Primavera 2026', amount: 4300, method: 'Pendente', status: 'pending' }
       ]
     },
     documents: [
-      { id: 'DOC-01', title: 'Official Academic Transcript (2024-2026)', category: 'Transcript', date: '2026-12-15', size: '420 KB', status: 'Verified' },
-      { id: 'DOC-02', title: 'Spring 2026 Enrollment Verification Certificate', category: 'Certificate', date: '2026-12-01', size: '215 KB', status: 'Verified' },
-      { id: 'DOC-03', title: 'Tuition Payment Receipt — Q4 2026', category: 'Fee Receipt', date: '2026-11-28', size: '180 KB', status: 'Verified' },
-      { id: 'DOC-04', title: 'Final Examination Admit Card — Spring 2026', category: 'Examination', date: '2026-12-20', size: '310 KB', status: 'Ready' },
-      { id: 'DOC-05', title: 'Internship Credit Approval Form', category: 'University Form', date: '2026-11-10', size: '145 KB', status: 'Template' }
+      { id: 'DOC-01', title: 'Certificado de Aproveitamento Escolar (2024–2026)', category: 'Certificado', date: '2026-12-15', size: '420 KB', status: 'Verificado' },
+      { id: 'DOC-02', title: 'Declaração de Matrícula — Primavera 2026', category: 'Declaração', date: '2026-12-01', size: '215 KB', status: 'Verificado' },
+      { id: 'DOC-03', title: 'Recibo de Pagamento de Propinas — T4 2026', category: 'Recibo', date: '2026-11-28', size: '180 KB', status: 'Verificado' },
+      { id: 'DOC-04', title: 'Cartão de Admissão a Exames — Primavera 2026', category: 'Exames', date: '2026-12-20', size: '310 KB', status: 'Disponível' },
+      { id: 'DOC-05', title: 'Formulário de Creditação de Estágio', category: 'Formulário', date: '2026-11-10', size: '145 KB', status: 'Modelo' }
     ]
   },
 
   teacher: {
     courses: [
-      { code: 'CS-301', section: 'Sec A', name: 'Data Structures & Algorithms', studentsCount: 42, room: 'Gates Hall 204', schedule: 'Mon, Wed • 09:00 - 10:30', avgAttendance: 93, avgGrade: 88, description: 'Core algorithms, balanced trees, and graph theory.' },
-      { code: 'CS-410', section: 'Sec B', name: 'Distributed Systems', studentsCount: 34, room: 'Turing Lab 201', schedule: 'Tue, Thu • 13:00 - 14:30', avgAttendance: 91, avgGrade: 85, description: 'Consensus protocols (Raft/Paxos), replication, and fault tolerance.' },
-      { code: 'CS-205', section: 'Sec A', name: 'Discrete Mathematics', studentsCount: 56, room: 'Euler Hall 105', schedule: 'Mon, Fri • 11:00 - 12:30', avgAttendance: 89, avgGrade: 82, description: 'Logic, proofs, combinatorics, and discrete probability.' }
+      { code: 'CS-301', section: 'Turma A', name: 'Estruturas de Dados e Algoritmos', studentsCount: 42, room: 'Edifício Gates 204', schedule: 'Seg, Qua • 09:00 - 10:30', avgAttendance: 93, avgGrade: 88, description: 'Algoritmos fundamentais, árvores balanceadas e teoria dos grafos.' },
+      { code: 'CS-410', section: 'Turma B', name: 'Sistemas Distribuídos', studentsCount: 34, room: 'Lab. Turing 201', schedule: 'Ter, Qui • 13:00 - 14:30', avgAttendance: 91, avgGrade: 85, description: 'Protocolos de consenso (Raft/Paxos), replicação e tolerância a falhas.' },
+      { code: 'CS-205', section: 'Turma A', name: 'Matemática Discreta', studentsCount: 56, room: 'Edifício Euler 105', schedule: 'Seg, Sex • 11:00 - 12:30', avgAttendance: 89, avgGrade: 82, description: 'Lógica, demonstrações, combinatória e probabilidade discreta.' }
     ],
     students: [
-      { id: 'STU2026001', name: 'Elena Vance', dept: 'Computer Science', courses: ['CS-301', 'CS-410'], attendance: 94, gpa: 3.84, email: 'elena.vance@universityportal.edu', status: 'present' },
-      { id: 'STU2026002', name: 'Liam O\'Connor', dept: 'Computer Science', courses: ['CS-301', 'CS-205'], attendance: 88, gpa: 3.52, email: 'liam.oconnor@universityportal.edu', status: 'present' },
-      { id: 'STU2026003', name: 'Sophia Chen', dept: 'Software Engineering', courses: ['CS-301', 'CS-410'], attendance: 97, gpa: 3.95, email: 'sophia.chen@universityportal.edu', status: 'present' },
-      { id: 'STU2026004', name: 'Noah Al-Mansoor', dept: 'Data Science', courses: ['CS-301', 'CS-205'], attendance: 79, gpa: 3.18, email: 'noah.almansoor@universityportal.edu', status: 'absent' },
-      { id: 'STU2026005', name: 'Maya Lin', dept: 'Computer Science', courses: ['CS-410', 'CS-205'], attendance: 92, gpa: 3.74, email: 'maya.lin@universityportal.edu', status: 'present' },
-      { id: 'STU2026006', name: 'Ethan Morales', dept: 'Computer Engineering', courses: ['CS-301', 'CS-410'], attendance: 85, gpa: 3.41, email: 'ethan.morales@universityportal.edu', status: 'late' }
+      { id: 'STU2026001', name: 'Elena Vance', dept: 'Engenharia Informática', courses: ['CS-301', 'CS-410'], attendance: 94, gpa: 3.84, email: 'elena.vance@universityportal.edu', status: 'present' },
+      { id: 'STU2026002', name: 'Liam O\'Connor', dept: 'Engenharia Informática', courses: ['CS-301', 'CS-205'], attendance: 88, gpa: 3.52, email: 'liam.oconnor@universityportal.edu', status: 'present' },
+      { id: 'STU2026003', name: 'Sophia Chen', dept: 'Engenharia de Software', courses: ['CS-301', 'CS-410'], attendance: 97, gpa: 3.95, email: 'sophia.chen@universityportal.edu', status: 'present' },
+      { id: 'STU2026004', name: 'Noah Al-Mansoor', dept: 'Ciência de Dados', courses: ['CS-301', 'CS-205'], attendance: 79, gpa: 3.18, email: 'noah.almansoor@universityportal.edu', status: 'absent' },
+      { id: 'STU2026005', name: 'Maya Lin', dept: 'Engenharia Informática', courses: ['CS-410', 'CS-205'], attendance: 92, gpa: 3.74, email: 'maya.lin@universityportal.edu', status: 'present' },
+      { id: 'STU2026006', name: 'Ethan Morales', dept: 'Engenharia de Computadores', courses: ['CS-301', 'CS-410'], attendance: 85, gpa: 3.41, email: 'ethan.morales@universityportal.edu', status: 'late' }
     ],
     assignments: [
-      { id: 'TA-01', title: 'Red-Black Tree & Graph Traversal Lab', courseCode: 'CS-301', dueDate: '2026-12-30', submittedCount: 34, totalCount: 42, status: 'Active', description: 'Implement balanced Red-Black tree and Dijkstra solver.' },
-      { id: 'TA-02', title: 'Raft Leader Election Simulation', courseCode: 'CS-410', dueDate: '2027-01-05', submittedCount: 21, totalCount: 34, status: 'Active', description: 'Simulate network partitions and leader election in Go or Python.' },
-      { id: 'TA-03', title: 'Graph Coloring & Induction Proof Set', courseCode: 'CS-205', dueDate: '2026-12-20', submittedCount: 54, totalCount: 56, status: 'Grading', description: 'Complete problem set #5 on structural induction and planar graphs.' }
+      { id: 'TA-01', title: 'Laboratório de Árvores Rubro-Negras e Grafos', courseCode: 'CS-301', dueDate: '2026-12-30', submittedCount: 34, totalCount: 42, status: 'Ativo', description: 'Implementar árvore Rubro-Negra balanceada e algoritmo de Dijkstra.' },
+      { id: 'TA-02', title: 'Simulação de Eleição de Líder Raft', courseCode: 'CS-410', dueDate: '2027-01-05', submittedCount: 21, totalCount: 34, status: 'Ativo', description: 'Simular partições de rede e eleição de líder em Go ou Python.' },
+      { id: 'TA-03', title: 'Coloração de Grafos e Indução Matemática', courseCode: 'CS-205', dueDate: '2026-12-20', submittedCount: 54, totalCount: 56, status: 'Em Avaliação', description: 'Resolver a ficha prática #5 sobre indução estrutural e grafos planares.' }
     ],
     submissions: [
-      { id: 'SUB-01', studentId: 'STU2026001', studentName: 'Elena Vance', courseCode: 'CS-301', assignmentId: 'TA-01', submittedAt: '2026-12-26', status: 'Graded', marks: 94, feedback: 'Clean implementation and thorough complexity benchmarks.' },
-      { id: 'SUB-02', studentId: 'STU2026003', studentName: 'Sophia Chen', courseCode: 'CS-301', assignmentId: 'TA-01', submittedAt: '2026-12-25', status: 'Pending', marks: null, feedback: '' },
-      { id: 'SUB-03', studentId: 'STU2026002', studentName: 'Liam O\'Connor', courseCode: 'CS-301', assignmentId: 'TA-01', submittedAt: '2026-12-26', status: 'Pending', marks: null, feedback: '' },
-      { id: 'SUB-04', studentId: 'STU2026005', studentName: 'Maya Lin', courseCode: 'CS-410', assignmentId: 'TA-02', submittedAt: '2026-12-26', status: 'Pending', marks: null, feedback: '' },
-      { id: 'SUB-05', studentId: 'STU2026006', studentName: 'Ethan Morales', courseCode: 'CS-410', assignmentId: 'TA-02', submittedAt: '2026-12-24', status: 'Graded', marks: 86, feedback: 'Good handling of split-vote edge cases.' }
+      { id: 'SUB-01', studentId: 'STU2026001', studentName: 'Elena Vance', courseCode: 'CS-301', assignmentId: 'TA-01', submittedAt: '2026-12-26', status: 'Avaliado', marks: 94, feedback: 'Implementação limpa e análise de complexidade rigorosa.' },
+      { id: 'SUB-02', studentId: 'STU2026003', studentName: 'Sophia Chen', courseCode: 'CS-301', assignmentId: 'TA-01', submittedAt: '2026-12-25', status: 'Pendente', marks: null, feedback: '' },
+      { id: 'SUB-03', studentId: 'STU2026002', studentName: 'Liam O\'Connor', courseCode: 'CS-301', assignmentId: 'TA-01', submittedAt: '2026-12-26', status: 'Pendente', marks: null, feedback: '' },
+      { id: 'SUB-04', studentId: 'STU2026005', studentName: 'Maya Lin', courseCode: 'CS-410', assignmentId: 'TA-02', submittedAt: '2026-12-26', status: 'Pendente', marks: null, feedback: '' },
+      { id: 'SUB-05', studentId: 'STU2026006', studentName: 'Ethan Morales', courseCode: 'CS-410', assignmentId: 'TA-02', submittedAt: '2026-12-24', status: 'Avaliado', marks: 86, feedback: 'Bom tratamento de empates na votação.' }
     ]
   },
 
   staff: {
     studentRecords: [
-      { id: 'STU2026001', name: 'Elena Vance', dept: 'Computer Science', year: '3rd Year', gpa: 3.84, enrollment: 'Active', feesStatus: 'Partial' },
-      { id: 'STU2026002', name: 'Liam O\'Connor', dept: 'Computer Science', year: '2nd Year', gpa: 3.52, enrollment: 'Active', feesStatus: 'Paid' },
-      { id: 'STU2026003', name: 'Sophia Chen', dept: 'Software Engineering', year: '3rd Year', gpa: 3.95, enrollment: 'Active', feesStatus: 'Paid' },
-      { id: 'STU2026004', name: 'Noah Al-Mansoor', dept: 'Data Science', year: '2nd Year', gpa: 3.18, enrollment: 'Probation', feesStatus: 'Overdue' },
-      { id: 'STU2026005', name: 'Maya Lin', dept: 'Computer Science', year: '4th Year', gpa: 3.74, enrollment: 'Active', feesStatus: 'Paid' },
-      { id: 'STU2026006', name: 'Ethan Morales', dept: 'Computer Engineering', year: '3rd Year', gpa: 3.41, enrollment: 'Active', feesStatus: 'Paid' }
+      { id: 'STU2026001', name: 'Elena Vance', dept: 'Engenharia Informática', year: '3.º Ano', gpa: 3.84, enrollment: 'Ativo', feesStatus: 'Parcial' },
+      { id: 'STU2026002', name: 'Liam O\'Connor', dept: 'Engenharia Informática', year: '2.º Ano', gpa: 3.52, enrollment: 'Ativo', feesStatus: 'Pago' },
+      { id: 'STU2026003', name: 'Sophia Chen', dept: 'Engenharia de Software', year: '3.º Ano', gpa: 3.95, enrollment: 'Ativo', feesStatus: 'Pago' },
+      { id: 'STU2026004', name: 'Noah Al-Mansoor', dept: 'Ciência de Dados', year: '2.º Ano', gpa: 3.18, enrollment: 'Condicional', feesStatus: 'Em Atraso' },
+      { id: 'STU2026005', name: 'Maya Lin', dept: 'Engenharia Informática', year: '4.º Ano', gpa: 3.74, enrollment: 'Ativo', feesStatus: 'Pago' },
+      { id: 'STU2026006', name: 'Ethan Morales', dept: 'Engenharia de Computadores', year: '3.º Ano', gpa: 3.41, enrollment: 'Ativo', feesStatus: 'Pago' }
     ],
     serviceRequests: [
-      { id: 'REQ-401', studentName: 'Elena Vance', studentId: 'STU2026001', type: 'Official Transcript Request', priority: 'high', date: '2026-12-26', status: 'Pending', notes: 'Needed for summer research fellowship application.' },
-      { id: 'REQ-402', studentName: 'Liam O\'Connor', studentId: 'STU2026002', type: 'Enrollment Verification Letter', priority: 'medium', date: '2026-12-25', status: 'In Review', notes: 'Required for student housing renewal.' },
-      { id: 'REQ-403', studentName: 'Noah Al-Mansoor', studentId: 'STU2026004', type: 'Tuition Installment Extension', priority: 'high', date: '2026-12-24', status: 'Pending', notes: 'Requesting 14-day extension on Spring balance.' },
-      { id: 'REQ-404', studentName: 'Sophia Chen', studentId: 'STU2026003', type: 'Course Add/Drop Override', priority: 'low', date: '2026-12-22', status: 'Completed', notes: 'Approved by CS department chair.' }
+      { id: 'REQ-401', studentName: 'Elena Vance', studentId: 'STU2026001', type: 'Pedido de Certificado Oficial', priority: 'high', date: '2026-12-26', status: 'Pendente', notes: 'Necessário para candidatura a bolsa de investigação.' },
+      { id: 'REQ-402', studentName: 'Liam O\'Connor', studentId: 'STU2026002', type: 'Declaração de Matrícula', priority: 'medium', date: '2026-12-25', status: 'Em Análise', notes: 'Necessário para renovação da residência universitária.' },
+      { id: 'REQ-403', studentName: 'Noah Al-Mansoor', studentId: 'STU2026004', type: 'Prorrogação de Prazo de Propina', priority: 'high', date: '2026-12-24', status: 'Pendente', notes: 'Pedido de extensão de 14 dias para o saldo da primavera.' },
+      { id: 'REQ-404', studentName: 'Sophia Chen', studentId: 'STU2026003', type: 'Alteração de Inscrição em Unidade Curricular', priority: 'low', date: '2026-12-22', status: 'Concluído', notes: 'Aprovado pela coordenação do departamento.' }
     ],
     directory: [
-      { id: 'STF2026001', name: 'Claire Montgomery', dept: 'Office of the Registrar', title: 'Senior Academic Administrator', email: 'c.montgomery@universityportal.edu', phone: '+1 (555) 410-7788', office: 'Admin Bldg 104' },
-      { id: 'STF2026002', name: 'David Harrison', dept: 'Student Financial Services', title: 'Bursar & Billing Lead', email: 'd.harrison@universityportal.edu', phone: '+1 (555) 410-7812', office: 'Admin Bldg 202' },
-      { id: 'STF2026003', name: 'Priya Nair', dept: 'Admissions & Records', title: 'Admissions Coordinator', email: 'p.nair@universityportal.edu', phone: '+1 (555) 410-7904', office: 'Welcome Center 110' },
-      { id: 'STF2026004', name: 'Robert Vance', dept: 'Campus IT & Security', title: 'Systems Operations Manager', email: 'r.vance@universityportal.edu', phone: '+1 (555) 410-8022', office: 'Tech Hub 108' },
-      { id: 'STF2026005', name: 'Hannah Abbott', dept: 'Student Affairs', title: 'Student Support Specialist', email: 'h.abbott@universityportal.edu', phone: '+1 (555) 410-8115', office: 'Student Union 214' },
-      { id: 'TCH2026001', name: 'Dr. Marcus Sterling', dept: 'Computer Science', title: 'Associate Professor', email: 'm.sterling@universityportal.edu', phone: '+1 (555) 892-1140', office: 'Gates Hall 312' }
+      { id: 'STF2026001', name: 'Claire Montgomery', dept: 'Serviços Académicos', title: 'Administradora Académica Sénior', email: 'c.montgomery@universityportal.edu', phone: '+1 (555) 410-7788', office: 'Edifício Admin. 104' },
+      { id: 'STF2026002', name: 'David Harrison', dept: 'Serviços Financeiros', title: 'Responsável de Tesouraria', email: 'd.harrison@universityportal.edu', phone: '+1 (555) 410-7812', office: 'Edifício Admin. 202' },
+      { id: 'STF2026003', name: 'Priya Nair', dept: 'Admissões e Registos', title: 'Coordenadora de Admissões', email: 'p.nair@universityportal.edu', phone: '+1 (555) 410-7904', office: 'Centro de Acolhimento 110' },
+      { id: 'STF2026004', name: 'Robert Vance', dept: 'Informática e Segurança', title: 'Gestor de Operações de Sistemas', email: 'r.vance@universityportal.edu', phone: '+1 (555) 410-8022', office: 'Polo Tecnológico 108' },
+      { id: 'STF2026005', name: 'Hannah Abbott', dept: 'Apoio ao Estudante', title: 'Especialista de Apoio Académico', email: 'h.abbott@universityportal.edu', phone: '+1 (555) 410-8115', office: 'Associação Académica 214' },
+      { id: 'TCH2026001', name: 'Dr. Marcus Sterling', dept: 'Engenharia Informática', title: 'Professor Associado', email: 'm.sterling@universityportal.edu', phone: '+1 (555) 892-1140', office: 'Edifício Gates 312' }
     ],
     tasks: [
-      { id: 'TSK-901', title: 'Approve Spring 2026 Course Roster Updates', category: 'Document Approval', priority: 'high', due: '2026-12-28', status: 'Pending', requester: 'Dr. Marcus Sterling' },
-      { id: 'TSK-902', title: 'Verify Graduation Audit — Class of 2026', category: 'Administrative Task', priority: 'high', due: '2026-12-30', status: 'Pending', requester: 'Registrar Office' },
-      { id: 'TSK-903', title: 'Sign Enrollment Certificate Batch #14', category: 'Request Approval', priority: 'medium', due: '2026-12-29', status: 'Pending', requester: 'Admissions' },
-      { id: 'TSK-904', title: 'Archive Fall 2025 Examination Scripts', category: 'Administrative Task', priority: 'low', due: '2026-12-20', status: 'Completed', requester: 'Exam Board' }
+      { id: 'TSK-901', title: 'Aprovar Atualizações de Pautas Primavera 2026', category: 'Aprovação Documental', priority: 'high', due: '2026-12-28', status: 'Pendente', requester: 'Dr. Marcus Sterling' },
+      { id: 'TSK-902', title: 'Validar Auditoria de Conclusão de Curso — 2026', category: 'Tarefa Administrativa', priority: 'high', due: '2026-12-30', status: 'Pendente', requester: 'Serviços Académicos' },
+      { id: 'TSK-903', title: 'Assinar Lote #14 de Declarações de Matrícula', category: 'Aprovação de Pedido', priority: 'medium', due: '2026-12-29', status: 'Pendente', requester: 'Admissões' },
+      { id: 'TSK-904', title: 'Arquivar Enunciados de Exames Outono 2025', category: 'Tarefa Administrativa', priority: 'low', due: '2026-12-20', status: 'Concluído', requester: 'Conselho Pedagógico' }
     ],
     documents: [
-      { id: 'SDOC-01', title: 'Spring 2026 Academic Calendar & Policy Manual', category: 'Policy', date: '2026-12-01', size: '1.2 MB', status: 'Published' },
-      { id: 'SDOC-02', title: 'Student Enrollment Statistics Report — Q4 2026', category: 'Report', date: '2026-12-18', size: '840 KB', status: 'Approved' },
-      { id: 'SDOC-03', title: 'Faculty Onboarding & Compliance Checklist', category: 'HR Form', date: '2026-11-22', size: '310 KB', status: 'Published' },
-      { id: 'SDOC-04', title: 'Financial Aid Disbursement Ledger', category: 'Finance', date: '2026-12-19', size: '640 KB', status: 'Pending Sign-off' }
+      { id: 'SDOC-01', title: 'Calendário Académico e Regulamento — Primavera 2026', category: 'Regulamento', date: '2026-12-01', size: '1.2 MB', status: 'Publicado' },
+      { id: 'SDOC-02', title: 'Relatório Estatístico de Matrículas — T4 2026', category: 'Relatório', date: '2026-12-18', size: '840 KB', status: 'Aprovado' },
+      { id: 'SDOC-03', title: 'Guia de Integração e Conformidade Docente', category: 'Recursos Humanos', date: '2026-11-22', size: '310 KB', status: 'Publicado' },
+      { id: 'SDOC-04', title: 'Mapa de Atribuição de Bolsas e Apoios', category: 'Finanças', date: '2026-12-19', size: '640 KB', status: 'Assinatura Pendente' }
     ]
   },
 
   announcements: [
     {
       id: 'ANN-01',
-      title: 'Spring 2026 Final Examination Schedule Published',
-      category: 'Examination',
-      audience: 'All Roles',
+      title: 'Calendário de Exames Finais — Primavera 2026 Publicado',
+      category: 'Exames',
+      audience: 'Todos',
       date: '2026-12-26',
-      author: 'Office of the Registrar',
-      body: 'The finalized Spring 2026 examination timetable is now available. Students should download their admit cards from the Documents section at least 48 hours before their first exam.',
+      author: 'Serviços Académicos',
+      body: 'O calendário definitivo de exames da Primavera 2026 já está disponível. Os estudantes devem descarregar o cartão de admissão na secção Documentos com pelo menos 48 horas de antecedência.',
       read: false
     },
     {
       id: 'ANN-02',
-      title: 'CS-301 Guest Lecture: Scalable Graph Engines',
-      category: 'Course',
-      audience: 'Computer Science',
+      title: 'Seminário CS-301: Motores de Grafos Escaláveis',
+      category: 'Disciplina',
+      audience: 'Engenharia Informática',
       date: '2026-12-24',
       author: 'Dr. Marcus Sterling',
-      body: 'Join us in Gates Hall 204 this Wednesday at 10:30 AM for a special industry seminar on distributed graph processing.',
+      body: 'Participe no Edifício Gates 204 esta quarta-feira às 10:30 para um seminário especial sobre processamento distribuído de grafos.',
       read: false
     },
     {
       id: 'ANN-03',
-      title: 'Campus Library Extended Winter Hours',
-      category: 'University',
-      audience: 'All Roles',
+      title: 'Horário Alargado da Biblioteca Universitária',
+      category: 'Universidade',
+      audience: 'Todos',
       date: '2026-12-21',
-      author: 'University Administration',
-      body: 'Main Library and Turing Study Commons will remain open 24/7 through January 20 to support finals preparation.',
+      author: 'Administração Universitária',
+      body: 'A Biblioteca Central e as salas de estudo Turing estarão abertas 24 horas por dia até 20 de janeiro para preparação dos exames.',
       read: true
     },
     {
       id: 'ANN-04',
-      title: 'Tuition Balance Deadline Reminder — Jan 15',
-      category: 'Deadline',
-      audience: 'Students & Staff',
+      title: 'Lembrete de Prazo de Pagamento de Propinas — 15 Jan',
+      category: 'Prazos',
+      audience: 'Estudantes e Pessoal',
       date: '2026-12-19',
-      author: 'Student Financial Services',
-      body: 'Please ensure all remaining Spring 2026 tuition balances or approved installment plans are settled by January 15, 2027.',
+      author: 'Serviços Financeiros',
+      body: 'Certifique-se de que todos os saldos de propinas da Primavera 2026 ou planos de pagamento aprovados se encontram regularizados até 15 de janeiro de 2027.',
       read: true
     }
   ]

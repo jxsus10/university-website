@@ -52,18 +52,18 @@
             <div style="flex:1;">
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
                 <span class="badge badge-primary">${t.category}</span>
-                <span class="badge ${priMap[t.priority]}" style="text-transform:capitalize;">${t.priority}</span>
-                <span class="badge ${t.status === 'Approved' || t.status === 'Completed' ? 'badge-success' : t.status === 'Rejected' ? 'badge-danger' : 'badge-warning'}">${t.status}</span>
+                <span class="badge ${priMap[t.priority]}" style="text-transform:capitalize;">${t.priority === 'high' ? 'Alta' : t.priority === 'medium' ? 'Média' : 'Baixa'}</span>
+                <span class="badge ${t.status === 'Aprovado' || t.status === 'Concluído' ? 'badge-success' : t.status === 'Rejeitado' ? 'badge-danger' : 'badge-warning'}">${t.status}</span>
               </div>
               <strong style="font-size:0.98rem;">${t.title}</strong>
-              <div class="text-xs text-muted" style="margin-top:3px;">Requested by ${t.requester} • Due ${window.PortalData.formatDate(t.due)}</div>
+              <div class="text-xs text-muted" style="margin-top:3px;">Solicitado por ${t.requester} • Prazo ${window.PortalData.formatDate(t.due)}</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              ${t.status === 'Pending' ? `
-                <button class="btn btn-success btn-sm task-action-btn" data-id="${t.id}" data-status="Approved">Approve</button>
-                <button class="btn btn-danger btn-sm task-action-btn" data-id="${t.id}" data-status="Rejected">Reject</button>
+              ${t.status === 'Pendente' ? `
+                <button class="btn btn-success btn-sm task-action-btn" data-id="${t.id}" data-status="Aprovado">Aprovar</button>
+                <button class="btn btn-danger btn-sm task-action-btn" data-id="${t.id}" data-status="Rejeitado">Rejeitar</button>
               ` : `
-                <button class="btn btn-secondary btn-sm task-action-btn" data-id="${t.id}" data-status="Pending">Reopen</button>
+                <button class="btn btn-secondary btn-sm task-action-btn" data-id="${t.id}" data-status="Pendente">Reabrir</button>
               `}
             </div>
           </div>

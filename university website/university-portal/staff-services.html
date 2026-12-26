@@ -29,7 +29,7 @@
         <div class="card animate-slide-up">
           <div class="table-responsive">
             <table class="data-table">
-              <thead><tr><th>Request ID</th><th>Student</th><th>Request Type</th><th>Priority</th><th>Date</th><th>Status</th><th>Update</th></tr></thead>
+              <thead><tr><th>Pedido</th><th>Estudante</th><th>Tipo de Pedido</th><th>Prioridade</th><th>Data</th><th>Estado</th><th>Atualizar</th></tr></thead>
               <tbody id="services-table-body"></tbody>
             </table>
           </div>
@@ -59,12 +59,12 @@
             <td><strong>${r.type}</strong><div class="text-xs text-muted">${r.notes}</div></td>
             <td><span class="badge ${priMap[r.priority]}" style="text-transform:capitalize;">${r.priority}</span></td>
             <td>${window.PortalData.formatDate(r.date)}</td>
-            <td><span class="badge ${r.status === 'Completed' ? 'badge-success' : r.status === 'In Review' ? 'badge-primary' : 'badge-warning'}">${r.status}</span></td>
+            <td><span class="badge ${r.status === 'Concluído' ? 'badge-success' : r.status === 'Em Análise' ? 'badge-primary' : 'badge-warning'}">${r.status}</span></td>
             <td>
               <select class="form-control req-status-select" data-id="${r.id}" style="min-width:130px;padding:6px 10px;">
-                <option value="Pending" ${r.status === 'Pending' ? 'selected' : ''}>Pending</option>
-                <option value="In Review" ${r.status === 'In Review' ? 'selected' : ''}>In Review</option>
-                <option value="Completed" ${r.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                <option value="Pendente" ${r.status === 'Pendente' ? 'selected' : ''}>Pendente</option>
+                <option value="Em Análise" ${r.status === 'Em Análise' ? 'selected' : ''}>Em Análise</option>
+                <option value="Concluído" ${r.status === 'Concluído' ? 'selected' : ''}>Concluído</option>
               </select>
             </td>
           </tr>

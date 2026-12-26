@@ -49,42 +49,42 @@
     const user = window.PortalAuth.requireAuth(['student', 'teacher']);
     if (user) {
       window.PortalNav.initNavigation(user);
-      const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const days = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
       const jsDay = new Date().getDay(); // 0=Sun, 1=Mon...
-      const todayName = days[jsDay - 1] || 'Monday';
-      document.getElementById('today-pill').textContent = `Today: ${todayName}`;
+      const todayName = days[jsDay - 1] || 'Segunda';
+      document.getElementById('today-pill').textContent = `Hoje: ${todayName}`;
       document.getElementById('tt-subtitle').textContent = user.role === 'teacher'
         ? 'Your Spring 2026 teaching schedule across assigned sections.'
         : 'Your Spring 2026 enrolled lecture & laboratory timetable.';
 
       const slots = ['09:00 - 10:30', '10:45 - 12:15', '13:30 - 15:00', '15:15 - 16:45'];
       const studentEvents = {
-        'Monday|09:00 - 10:30': { code: 'CS-301', title: 'Data Structures', sub: 'Gates 204 • Dr. Sterling', cls: '' },
-        'Monday|13:30 - 15:00': { code: 'CS-345', title: 'Database Systems', sub: 'Innov 305 • Dr. Patel', cls: 'success' },
-        'Tuesday|10:45 - 12:15': { code: 'CS-320', title: 'Operating Systems', sub: 'Turing 102 • Prof. Thorne', cls: 'purple' },
-        'Wednesday|09:00 - 10:30': { code: 'CS-301', title: 'Data Structures', sub: 'Gates 204 • Dr. Sterling', cls: '' },
-        'Wednesday|10:45 - 12:15': { code: 'MATH-240', title: 'Linear Algebra', sub: 'Euler 118 • Dr. Wu', cls: 'warning' },
-        'Thursday|10:45 - 12:15': { code: 'CS-320', title: 'Operating Systems', sub: 'Turing 102 • Prof. Thorne', cls: 'purple' },
-        'Thursday|13:30 - 15:00': { code: 'ENG-210', title: 'Tech Communication', sub: 'Hum 201 • Prof. Brooks', cls: 'info' },
-        'Friday|10:45 - 12:15': { code: 'MATH-240', title: 'Linear Algebra', sub: 'Euler 118 • Dr. Wu', cls: 'warning' },
-        'Friday|13:30 - 15:00': { code: 'CS-345', title: 'Database Systems', sub: 'Innov 305 • Dr. Patel', cls: 'success' },
-        'Saturday|09:00 - 10:30': { code: 'LAB-301', title: 'Algorithms Open Lab', sub: 'Turing 101 • TA Session', cls: 'info' }
+        'Segunda|09:00 - 10:30': { code: 'CS-301', title: 'Estruturas de Dados', sub: 'Gates 204 • Dr. Sterling', cls: '' },
+        'Segunda|13:30 - 15:00': { code: 'CS-345', title: 'Bases de Dados', sub: 'Inovação 305 • Dr. Patel', cls: 'success' },
+        'Terça|10:45 - 12:15': { code: 'CS-320', title: 'Sistemas Operativos', sub: 'Turing 102 • Prof. Thorne', cls: 'purple' },
+        'Quarta|09:00 - 10:30': { code: 'CS-301', title: 'Estruturas de Dados', sub: 'Gates 204 • Dr. Sterling', cls: '' },
+        'Quarta|10:45 - 12:15': { code: 'MATH-240', title: 'Álgebra Linear', sub: 'Euler 118 • Dr. Wu', cls: 'warning' },
+        'Quinta|10:45 - 12:15': { code: 'CS-320', title: 'Sistemas Operativos', sub: 'Turing 102 • Prof. Thorne', cls: 'purple' },
+        'Quinta|13:30 - 15:00': { code: 'ENG-210', title: 'Comunicação Técnica', sub: 'Hum 201 • Prof. Brooks', cls: 'info' },
+        'Sexta|10:45 - 12:15': { code: 'MATH-240', title: 'Álgebra Linear', sub: 'Euler 118 • Dr. Wu', cls: 'warning' },
+        'Sexta|13:30 - 15:00': { code: 'CS-345', title: 'Bases de Dados', sub: 'Inovação 305 • Dr. Patel', cls: 'success' },
+        'Sábado|09:00 - 10:30': { code: 'LAB-301', title: 'Laboratório Aberto', sub: 'Turing 101 • Monitoria', cls: 'info' }
       };
 
       const teacherEvents = {
-        'Monday|09:00 - 10:30': { code: 'CS-301', title: 'Data Structures (Sec A)', sub: 'Gates 204 • 42 Students', cls: '' },
-        'Monday|10:45 - 12:15': { code: 'CS-205', title: 'Discrete Math (Sec A)', sub: 'Euler 105 • 56 Students', cls: 'warning' },
-        'Tuesday|13:30 - 15:00': { code: 'CS-410', title: 'Distributed Sys (Sec B)', sub: 'Turing 201 • 34 Students', cls: 'purple' },
-        'Wednesday|09:00 - 10:30': { code: 'CS-301', title: 'Data Structures (Sec A)', sub: 'Gates 204 • 42 Students', cls: '' },
-        'Wednesday|15:15 - 16:45': { code: 'OFFICE', title: 'Student Office Hours', sub: 'Gates 312 • Advising', cls: 'success' },
-        'Thursday|13:30 - 15:00': { code: 'CS-410', title: 'Distributed Sys (Sec B)', sub: 'Turing 201 • 34 Students', cls: 'purple' },
-        'Friday|10:45 - 12:15': { code: 'CS-205', title: 'Discrete Math (Sec A)', sub: 'Euler 105 • 56 Students', cls: 'warning' },
-        'Saturday|10:45 - 12:15': { code: 'SEM-400', title: 'Faculty Research Seminar', sub: 'Gates Auditorium', cls: 'info' }
+        'Segunda|09:00 - 10:30': { code: 'CS-301', title: 'Estruturas de Dados (Turma A)', sub: 'Gates 204 • 42 Alunos', cls: '' },
+        'Segunda|10:45 - 12:15': { code: 'CS-205', title: 'Matemática Discreta (Turma A)', sub: 'Euler 105 • 56 Alunos', cls: 'warning' },
+        'Terça|13:30 - 15:00': { code: 'CS-410', title: 'Sistemas Distribuídos (Turma B)', sub: 'Turing 201 • 34 Alunos', cls: 'purple' },
+        'Quarta|09:00 - 10:30': { code: 'CS-301', title: 'Estruturas de Dados (Turma A)', sub: 'Gates 204 • 42 Alunos', cls: '' },
+        'Quarta|15:15 - 16:45': { code: 'ATEND.', title: 'Horário de Atendimento', sub: 'Gates 312 • Orientação', cls: 'success' },
+        'Quinta|13:30 - 15:00': { code: 'CS-410', title: 'Sistemas Distribuídos (Turma B)', sub: 'Turing 201 • 34 Alunos', cls: 'purple' },
+        'Sexta|10:45 - 12:15': { code: 'CS-205', title: 'Matemática Discreta (Turma A)', sub: 'Euler 105 • 56 Alunos', cls: 'warning' },
+        'Sábado|10:45 - 12:15': { code: 'SEM-400', title: 'Seminário de Investigação', sub: 'Auditório Gates', cls: 'info' }
       };
 
       const events = user.role === 'teacher' ? teacherEvents : studentEvents;
 
-      const thead = `<thead><tr><th class="timetable-time-col">Time</th>${days.map(d => `<th class="${d === todayName ? 'today-col' : ''}">${d}</th>`).join('')}</tr></thead>`;
+      const thead = `<thead><tr><th class="timetable-time-col">Horário</th>${days.map(d => `<th class="${d === todayName ? 'today-col' : ''}">${d}</th>`).join('')}</tr></thead>`;
       const tbody = `<tbody>${slots.map(slot => `
         <tr>
           <td class="timetable-time-col">${slot}</td>

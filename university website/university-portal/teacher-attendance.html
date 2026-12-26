@@ -33,7 +33,7 @@
         <div class="card animate-slide-up">
           <div class="table-responsive">
             <table class="data-table">
-              <thead><tr><th>Student ID</th><th>Name</th><th>Department</th><th>Overall %</th><th>Mark Today</th></tr></thead>
+              <thead><tr><th>N.º Estudante</th><th>Nome</th><th>Departamento</th><th>Assiduidade</th><th>Marcar Hoje</th></tr></thead>
               <tbody id="teacher-att-body"></tbody>
             </table>
           </div>
@@ -67,9 +67,9 @@
             <td><span class="badge ${s.attendance >= 85 ? 'badge-success' : 'badge-warning'}">${s.attendance}%</span></td>
             <td>
               <div class="attendance-toggle-group">
-                <button type="button" class="att-btn ${s.status === 'present' ? 'active-present' : ''}" data-id="${s.id}" data-val="present">Present</button>
-                <button type="button" class="att-btn ${s.status === 'late' ? 'active-late' : ''}" data-id="${s.id}" data-val="late">Late</button>
-                <button type="button" class="att-btn ${s.status === 'absent' ? 'active-absent' : ''}" data-id="${s.id}" data-val="absent">Absent</button>
+                <button type="button" class="att-btn ${s.status === 'present' ? 'active-present' : ''}" data-id="${s.id}" data-val="present">Presente</button>
+                <button type="button" class="att-btn ${s.status === 'late' ? 'active-late' : ''}" data-id="${s.id}" data-val="late">Atrasado</button>
+                <button type="button" class="att-btn ${s.status === 'absent' ? 'active-absent' : ''}" data-id="${s.id}" data-val="absent">Falta</button>
               </div>
             </td>
           </tr>

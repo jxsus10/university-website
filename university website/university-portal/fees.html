@@ -57,7 +57,7 @@
           </div>
           <div class="table-responsive">
             <table class="data-table">
-              <thead><tr><th>Invoice ID</th><th>Date</th><th>Description</th><th>Method</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+              <thead><tr><th>Fatura</th><th>Data</th><th>Descrição</th><th>Método</th><th>Valor</th><th>Estado</th><th>Ação</th></tr></thead>
               <tbody id="fees-table-body"></tbody>
             </table>
           </div>
@@ -91,10 +91,10 @@
           <td><strong>${t.desc}</strong></td>
           <td>${t.method}</td>
           <td><strong>$${t.amount.toLocaleString()}</strong></td>
-          <td><span class="badge ${t.status === 'paid' ? 'badge-success' : 'badge-warning'}">${t.status === 'paid' ? 'Paid' : 'Pending'}</span></td>
+          <td><span class="badge ${t.status === 'paid' ? 'badge-success' : 'badge-warning'}">${t.status === 'paid' ? 'Pago' : 'Pendente'}</span></td>
           <td>
             <button class="btn btn-secondary btn-sm receipt-btn" data-id="${t.id}">
-              <i data-lucide="file-text"></i> ${t.status === 'paid' ? 'Receipt' : 'Invoice'}
+              <i data-lucide="file-text"></i> ${t.status === 'paid' ? 'Recibo' : 'Fatura'}
             </button>
           </td>
         </tr>

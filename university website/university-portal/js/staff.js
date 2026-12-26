@@ -21,9 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
     <span><i data-lucide="building-2" style="width:15px;height:15px;"></i> ${user.department}</span>
   `;
 
-  const pendingReqs = stData.serviceRequests.filter(r => r.status !== 'Completed').length;
-  const pendingTasks = stData.tasks.filter(t => t.status === 'Pending').length;
-  const docsAwaiting = stData.documents.filter(d => d.status === 'Pending Sign-off').length;
+  const pendingReqs = stData.serviceRequests.filter(r => r.status !== 'Concluído' && r.status !== 'Completed').length;
+  const pendingTasks = stData.tasks.filter(t => t.status === 'Pendente' || t.status === 'Pending').length;
+  const docsAwaiting = stData.documents.filter(d => d.status === 'Assinatura Pendente' || d.status === 'Pending Sign-off').length;
 
   document.getElementById('s-stat-records').setAttribute('data-count', 2480);
   document.getElementById('s-stat-requests').setAttribute('data-count', pendingReqs);
@@ -41,11 +41,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.PortalCharts.renderDoughnutChart(
     'staffReqChart',
-    ['Pending', 'In Review', 'Completed'],
+    ['Pendentes', 'Em Análise', 'Concluídos'],
     [
-      stData.serviceRequests.filter(r => r.status === 'Pending').length,
-      stData.serviceRequests.filter(r => r.status === 'In Review').length,
-      stData.serviceRequests.filter(r => r.status === 'Completed').length
+      stData.serviceRequests.filter(r => r.status === 'Pendente' || r.status === 'Pending').length,
+      stData.serviceRequests.filter(r => r.status === 'Em Análise' || r.status === 'In Review').length,
+      stData.serviceRequests.filter(r => r.status === 'Concluído' || r.status === 'Completed').length
     ],
     ['#F79009', '#526BFF', '#12B76A']
   );

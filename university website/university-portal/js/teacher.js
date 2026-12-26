@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   `;
 
   const totalStudents = tData.courses.reduce((s, c) => s + c.studentsCount, 0);
-  const pendingGrading = tData.submissions.filter(s => s.status === 'Pending').length;
+  const pendingGrading = tData.submissions.filter(s => s.status === 'Pendente' || s.status === 'Pending').length;
 
   document.getElementById('t-stat-courses').setAttribute('data-count', tData.courses.length);
   document.getElementById('t-stat-students').setAttribute('data-count', totalStudents);
@@ -40,8 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.PortalCharts.renderDoughnutChart(
     'teacherSubChart',
-    ['Graded', 'Pending Review'],
-    [tData.submissions.filter(s => s.status === 'Graded').length, pendingGrading],
+    ['Avaliados', 'Pendentes'],
+    [tData.submissions.filter(s => s.status === 'Avaliado' || s.status === 'Graded').length, pendingGrading],
     ['#12B76A', '#F79009']
   );
 
