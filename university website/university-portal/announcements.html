@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Announcements — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="ann_title">Avisos Universitários</h1>
+            <p data-i18n="ann_sub">Comunicados oficiais, avisos de exames e prazos académicos.</p>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-secondary btn-sm" id="mark-all-read-btn"><i data-lucide="check-check"></i> <span data-i18n="mark_all_read">Marcar Tudo como Lido</span></button>
+            <button class="btn btn-primary btn-sm" id="new-ann-btn" style="display:none;"><i data-lucide="plus"></i> <span data-i18n="post_notice">Publicar Aviso</span></button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="tabs" id="ann-tabs">
+            <button class="tab-btn active" data-cat="All" data-i18n="filter_all">Todos</button>
+            <button class="tab-btn" data-cat="University">Universidade</button>
+            <button class="tab-btn" data-cat="Course">Disciplina</button>
+            <button class="tab-btn" data-cat="Examination">Exames</button>
+            <button class="tab-btn" data-cat="Deadline">Prazos</button>
+          </div>
+        </div>
+
+        <div class="stack-20" id="announcements-container"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Post Announcement Modal (Teacher / Staff) -->
+  <div class="modal-backdrop" id="post-ann-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Publish Announcement</h3>
+        <button class="modal-close" data-close-modal="post-ann-modal">&times;</button>
+      </div>
+      <form id="post-ann-form">
+        <div class="modal-body stack-20" style="gap:14px;">
+          <div class="form-group">
+            <label class="form-label" for="ann-title">Title</label>
+            <input type="text" id="ann-title" class="form-control" required placeholder="Notice headline..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ann-category">Category</label>
+            <select id="ann-category" class="form-control">
+              <option value="University">University</option>
+              <option value="Course">Course</option>
+              <option value="Examination">Examination</option>
+              <option value="Deadline">Deadline</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ann-body">Message</label>
+            <textarea id="ann-body" class="form-control" required placeholder="Write announcement details..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="post-ann-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['student', 'teacher', 'staff']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      let activeCat = 'All';
+
+      if (user.role === 'teacher' || user.role === 'staff') {
+        const postBtn = document.getElementById('new-ann-btn');
+        postBtn.style.display = 'inline-flex';
+        postBtn.addEventListener('click', () => window.PortalUI.openModal('post-ann-modal'));
+      }
+
+      function renderAnnouncements() {
+        const data = window.PortalData.getPortalData();
+        const items = (data.announcements || []).filter(a => activeCat === 'All' || a.category === activeCat);
+        const container = document.getElementById('announcements-container');
+        if (!items.length) {
+          container.innerHTML = '<div class="card empty-state">No announcements in this category.</div>';
+          return;
+        }
+        container.innerHTML = items.map(a => `
+          <article class="card animate-slide-up" style="${a.read ? '' : 'border-left:4px solid var(--color-primary);'}">
+            <div class="card-body">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="badge badge-primary">${a.category}</span>
+                  ${a.read ? '<span class="badge badge-neutral">Read</span>' : '<span class="badge badge-warning badge-dot">Unread</span>'}
+                </div>
+                <span class="text-xs text-muted">${window.PortalData.formatDate(a.date)} • ${a.author}</span>
+              </div>
+              <h2 style="font-size:1.08rem;margin:10px 0 6px;">${a.title}</h2>
+              <p class="text-sm text-muted">${a.body}</p>
+              ${!a.read ? `<div style="margin-top:12px;"><button class="btn btn-secondary btn-sm mark-read-btn" data-id="${a.id}">Mark as Read</button></div>` : ''}
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.mark-read-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const d = window.PortalData.getPortalData();
+            const target = d.announcements.find(x => x.id === btn.dataset.id);
+            if (target) target.read = true;
+            window.PortalData.savePortalData(d);
+            renderAnnouncements();
+            window.PortalUI.showToast('Marked as Read', 'Notification status updated.');
+          });
+        });
+      }
+
+      document.querySelectorAll('#ann-tabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#ann-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCat = btn.dataset.cat;
+          renderAnnouncements();
+        });
+      });
+
+      document.getElementById('mark-all-read-btn').addEventListener('click', () => {
+        const d = window.PortalData.getPortalData();
+        d.announcements.forEach(a => a.read = true);
+        window.PortalData.savePortalData(d);
+        renderAnnouncements();
+        window.PortalUI.showToast('All Caught Up', 'All announcements marked as read.', 'success');
+      });
+
+      document.getElementById('post-ann-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = window.PortalData.getPortalData();
+        d.announcements.unshift({
+          id: 'ANN-' + Date.now(),
+          title: document.getElementById('ann-title').value.trim(),
+          category: document.getElementById('ann-category').value,
+          audience: 'All Roles',
+          date: new Date().toISOString().slice(0, 10),
+          author: user.name,
+          body: document.getElementById('ann-body').value.trim(),
+          read: false
+        });
+        window.PortalData.savePortalData(d);
+        window.PortalUI.closeModal('post-ann-modal');
+        e.target.reset();
+        renderAnnouncements();
+        window.PortalUI.showToast('Announcement Published', 'Your notice is now visible across the portal.', 'success');
+      });
+
+      renderAnnouncements();
+    }
+  </script>
+</body>
+</html>

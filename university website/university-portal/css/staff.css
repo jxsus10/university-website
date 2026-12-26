@@ -1,0 +1,50 @@
+/* ==========================================================================
+   UNIVERSITY PORTAL — Staff Portal Specific Styles
+   ========================================================================== */
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background var(--transition-fast);
+}
+
+.task-item:hover {
+  background: var(--bg-surface-subtle);
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.directory-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.directory-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.directory-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.directory-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

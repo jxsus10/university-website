@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documents — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="docs_title">Documentos e Certificados</h1>
+            <p id="docs-sub" data-i18n="docs_sub">Pré-visualize e descarregue registos académicos e administrativos.</p>
+          </div>
+          <input type="text" id="doc-search" class="form-control" data-i18n-placeholder="search_placeholder" placeholder="Pesquisar documentos..." style="width:250px;" />
+        </div>
+
+        <div class="grid-3" id="docs-grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Document Preview Modal -->
+  <div class="modal-backdrop" id="doc-preview-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="doc-modal-title">Document Preview</h3>
+        <button class="modal-close" data-close-modal="doc-preview-modal">&times;</button>
+      </div>
+      <div class="modal-body" id="doc-modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal="doc-preview-modal">Close</button>
+        <button class="btn btn-primary" id="doc-modal-download"><i data-lucide="download"></i> Download PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['student', 'staff']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const data = window.PortalData.getPortalData();
+      const docs = user.role === 'staff' ? data.staff.documents : data.student.documents;
+      let activeDoc = null;
+
+      function renderDocs(q = '') {
+        const filtered = docs.filter(d => d.title.toLowerCase().includes(q.toLowerCase()) || d.category.toLowerCase().includes(q.toLowerCase()));
+        document.getElementById('docs-grid').innerHTML = filtered.map(d => `
+          <article class="card card-hover animate-slide-up">
+            <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge badge-primary">${d.category}</span>
+                <span class="badge badge-success">${d.status}</span>
+              </div>
+              <h2 style="font-size:1rem;">${d.title}</h2>
+              <div class="text-xs text-muted">Issued: ${window.PortalData.formatDate(d.date)} • ${d.size}</div>
+              <div style="display:flex;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--border-subtle);">
+                <button class="btn btn-secondary btn-sm preview-doc-btn" data-id="${d.id}" style="flex:1;"><i data-lucide="eye"></i> Preview</button>
+                <button class="btn btn-primary btn-sm download-doc-btn" data-id="${d.id}" style="flex:1;"><i data-lucide="download"></i> Download</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.preview-doc-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeDoc = docs.find(x => x.id === btn.dataset.id);
+            if (!activeDoc) return;
+            document.getElementById('doc-modal-title').textContent = activeDoc.title;
+            document.getElementById('doc-modal-body').innerHTML = `
+              <div style="padding:20px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-surface-subtle);">
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border-color);padding-bottom:12px;margin-bottom:14px;">
+                  <strong>UNIVERSITY PORTAL</strong>
+                  <span class="text-xs text-muted">Ref: ${activeDoc.id}</span>
+                </div>
+                <p class="text-sm"><strong>Holder:</strong> ${user.name} (${user.id})</p>
+                <p class="text-sm"><strong>Department:</strong> ${user.department}</p>
+                <p class="text-sm"><strong>Document Type:</strong> ${activeDoc.category}</p>
+                <p class="text-sm"><strong>Verification Status:</strong> ${activeDoc.status}</p>
+                <p class="text-xs text-muted" style="margin-top:16px;">This is an official simulated document preview generated by University Portal.</p>
+              </div>
+            `;
+            window.PortalUI.openModal('doc-preview-modal');
+          });
+        });
+
+        document.querySelectorAll('.download-doc-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const doc = docs.find(x => x.id === btn.dataset.id);
+            window.PortalUI.showToast('Download Started', `Downloading ${doc?.title || 'document'}.pdf`, 'success');
+          });
+        });
+        window.PortalUI.refreshIcons();
+      }
+
+      document.getElementById('doc-modal-download').addEventListener('click', () => {
+        window.PortalUI.closeModal('doc-preview-modal');
+        window.PortalUI.showToast('Download Started', `Downloading ${activeDoc?.title || 'document'}.pdf`, 'success');
+      });
+
+      document.getElementById('doc-search').addEventListener('input', (e) => renderDocs(e.target.value));
+      renderDocs();
+    }
+  </script>
+</body>
+</html>

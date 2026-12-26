@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Directory — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/staff.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="s_dir_title">Diretório de Pessoal e Docentes</h1>
+            <p data-i18n="s_dir_sub">Consulte colaboradores administrativos, departamentos e contactos.</p>
+          </div>
+          <input type="text" id="dir-search" class="form-control" data-i18n-placeholder="search_placeholder" placeholder="Pesquisar..." style="width:270px;" />
+        </div>
+
+        <div class="grid-3" id="directory-grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['staff']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const directory = window.PortalData.getPortalData().staff.directory;
+
+      function renderDirectory(q = '') {
+        const query = q.trim().toLowerCase();
+        const filtered = directory.filter(d =>
+          d.name.toLowerCase().includes(query) || d.id.toLowerCase().includes(query) || d.dept.toLowerCase().includes(query) || d.title.toLowerCase().includes(query)
+        );
+        document.getElementById('directory-grid').innerHTML = filtered.map(d => `
+          <article class="card card-hover directory-card animate-slide-up">
+            <div class="directory-card-head">
+              <div class="avatar">${window.PortalData.getInitials(d.name)}</div>
+              <div>
+                <h2 style="font-size:1rem;">${d.name}</h2>
+                <div class="text-xs text-muted">${d.title}</div>
+              </div>
+            </div>
+            <div>
+              <span class="badge badge-primary">${d.dept}</span>
+              <span class="badge badge-neutral" style="margin-left:4px;">${d.id}</span>
+            </div>
+            <div class="directory-meta">
+              <div class="directory-meta-row"><i data-lucide="mail" style="width:14px;height:14px;"></i> ${d.email}</div>
+              <div class="directory-meta-row"><i data-lucide="phone" style="width:14px;height:14px;"></i> ${d.phone}</div>
+              <div class="directory-meta-row"><i data-lucide="map-pin" style="width:14px;height:14px;"></i> ${d.office}</div>
+            </div>
+          </article>
+        `).join('');
+        window.PortalUI.refreshIcons();
+      }
+
+      document.getElementById('dir-search').addEventListener('input', (e) => renderDirectory(e.target.value));
+      renderDirectory();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/student.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <!-- Welcome Banner -->
+        <section class="welcome-banner animate-slide-up">
+          <div class="welcome-info">
+            <h1 id="welcome-greeting">Welcome back</h1>
+            <div class="welcome-meta" id="welcome-meta"></div>
+          </div>
+          <div class="welcome-actions">
+            <a href="timetable.html" class="btn btn-secondary btn-sm"><i data-lucide="calendar-days"></i> <span data-i18n="nav_timetable">Horário</span></a>
+            <a href="assignments.html" class="btn btn-primary btn-sm"><i data-lucide="file-check-2"></i> <span data-i18n="nav_assignments">Trabalhos</span></a>
+          </div>
+        </section>
+
+        <!-- Statistics Cards -->
+        <section class="stats-grid animate-slide-up stagger-1">
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-label" data-i18n="current_gpa">Média Atual (GPA)</span>
+              <div class="stat-icon primary"><i data-lucide="award"></i></div>
+            </div>
+            <div class="stat-value" id="stat-gpa" data-count="3.84">0.00</div>
+            <div class="stat-meta"><span class="badge badge-success">+0.05</span></div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-label" data-i18n="attendance_rate">Taxa de Assiduidade</span>
+              <div class="stat-icon success"><i data-lucide="user-check"></i></div>
+            </div>
+            <div class="stat-value" id="stat-attendance" data-count="91" data-suffix="%">0%</div>
+            <div class="stat-meta" data-i18n="att_overview_sub">Presenças vs faltas</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-label" data-i18n="enrolled_courses">Disciplinas Inscritas</span>
+              <div class="stat-icon purple"><i data-lucide="book-open"></i></div>
+            </div>
+            <div class="stat-value" id="stat-courses" data-count="5">0</div>
+            <div class="stat-meta">16 ECTS</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-label" data-i18n="pending_assignments">Trabalhos Pendentes</span>
+              <div class="stat-icon warning"><i data-lucide="clock"></i></div>
+            </div>
+            <div class="stat-value" id="stat-pending" data-count="3">0</div>
+            <div class="stat-meta" data-i18n="upcoming_deadlines_sub">Trabalhos por entregar</div>
+          </div>
+        </section>
+
+        <!-- Main Grid -->
+        <section class="dashboard-grid animate-slide-up stagger-2">
+          <div class="stack-20">
+            <!-- Academic Performance Charts -->
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <h2 class="card-title" data-i18n="gpa_progression">Evolução da Média</h2>
+                    <span class="card-subtitle" data-i18n="gpa_sub">Tendência por semestre</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="chart-box"><canvas id="gpaChart"></canvas></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <h2 class="card-title" data-i18n="course_perf">Desempenho por Disciplina</h2>
+                    <span class="card-subtitle" data-i18n="course_perf_sub">Classificações atuais</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="chart-box"><canvas id="coursePerfChart"></canvas></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Today's Schedule -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2 class="card-title" data-i18n="today_schedule">Horário de Hoje</h2>
+                  <span class="card-subtitle" data-i18n="today_schedule_sub">Aulas em curso e próximas</span>
+                </div>
+                <a href="timetable.html" class="btn btn-ghost btn-sm" data-i18n="full_timetable">Horário Completo</a>
+              </div>
+              <div class="card-body">
+                <div class="schedule-list" id="today-schedule-list"></div>
+              </div>
+            </div>
+
+            <!-- Announcements -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2 class="card-title" data-i18n="recent_announcements">Avisos Recentes</h2>
+                  <span class="card-subtitle" data-i18n="recent_announcements_sub">Atualizações da universidade e cursos</span>
+                </div>
+                <a href="announcements.html" class="btn btn-ghost btn-sm" data-i18n="view_all">Ver tudo</a>
+              </div>
+              <div class="card-body">
+                <div class="schedule-list" id="dashboard-announcements"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="stack-20">
+            <!-- Quick Actions -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2 class="card-title" data-i18n="quick_actions">Ações Rápidas</h2>
+                  <span class="card-subtitle" data-i18n="quick_actions_sub">Acesso direto às ferramentas</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="quick-actions-grid">
+                  <a href="grades.html" class="quick-action-btn"><i data-lucide="award" style="color:var(--color-primary);"></i><span data-i18n="qa_view_grades">Ver Notas</span></a>
+                  <a href="attendance.html" class="quick-action-btn"><i data-lucide="user-check" style="color:var(--color-success);"></i><span data-i18n="qa_check_att">Ver Assiduidade</span></a>
+                  <a href="timetable.html" class="quick-action-btn"><i data-lucide="calendar-days" style="color:var(--color-secondary);"></i><span data-i18n="qa_view_tt">Ver Horário</span></a>
+                  <a href="courses.html" class="quick-action-btn"><i data-lucide="book-open" style="color:var(--color-warning);"></i><span data-i18n="qa_access_courses">Aceder a Disciplinas</span></a>
+                  <a href="documents.html" class="quick-action-btn"><i data-lucide="folder-open" style="color:var(--color-info);"></i><span data-i18n="qa_view_docs">Ver Documentos</span></a>
+                  <a href="fees.html" class="quick-action-btn"><i data-lucide="credit-card" style="color:var(--color-danger);"></i><span data-i18n="qa_fees">Propinas e Pagamentos</span></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Attendance Breakdown -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2 class="card-title" data-i18n="att_overview">Resumo de Assiduidade</h2>
+                  <span class="card-subtitle" data-i18n="att_overview_sub">Presenças vs faltas</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-box" style="height:210px;"><canvas id="attendanceChart"></canvas></div>
+              </div>
+            </div>
+
+            <!-- Upcoming Deadlines -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2 class="card-title" data-i18n="upcoming_deadlines">Próximos Prazos</h2>
+                  <span class="card-subtitle" data-i18n="upcoming_deadlines_sub">Trabalhos por entregar</span>
+                </div>
+                <a href="assignments.html" class="btn btn-ghost btn-sm" data-i18n="all_tasks">Ver Todos</a>
+              </div>
+              <div class="card-body">
+                <div class="schedule-list" id="upcoming-deadlines-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

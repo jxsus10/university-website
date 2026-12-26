@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Directory — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/teacher.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="t_dir_title">Diretório de Estudantes</h1>
+            <p data-i18n="t_dir_sub">Pesquise estudantes inscritos, assiduidade e média.</p>
+          </div>
+          <input type="text" id="t-stu-search" class="form-control" data-i18n-placeholder="search_placeholder" placeholder="Pesquisar..." style="width:270px;" />
+        </div>
+
+        <div class="card animate-slide-up">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Student</th><th>ID</th><th>Department</th><th>Enrolled Courses</th><th>Attendance</th><th>GPA</th></tr></thead>
+              <tbody id="t-students-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['teacher']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const students = window.PortalData.getPortalData().teacher.students;
+
+      function renderStudents(q = '') {
+        const query = q.trim().toLowerCase();
+        const filtered = students.filter(s =>
+          s.name.toLowerCase().includes(query) || s.id.toLowerCase().includes(query) || s.dept.toLowerCase().includes(query)
+        );
+        document.getElementById('t-students-body').innerHTML = filtered.map(s => `
+          <tr>
+            <td><strong>${s.name}</strong><div class="text-xs text-muted">${s.email}</div></td>
+            <td><code>${s.id}</code></td>
+            <td>${s.dept}</td>
+            <td>${s.courses.map(c => `<span class="badge badge-primary" style="margin-right:4px;">${c}</span>`).join('')}</td>
+            <td><span class="badge ${s.attendance >= 85 ? 'badge-success' : 'badge-warning'}">${s.attendance}%</span></td>
+            <td><strong>${s.gpa.toFixed(2)}</strong></td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('t-stu-search').addEventListener('input', (e) => renderStudents(e.target.value));
+      renderStudents();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Dashboard — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/student.css" />
+  <link rel="stylesheet" href="css/teacher.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <section class="welcome-banner animate-slide-up">
+          <div class="welcome-info">
+            <h1 id="teacher-greeting">Welcome back</h1>
+            <div class="welcome-meta" id="teacher-meta"></div>
+          </div>
+          <div class="welcome-actions">
+            <a href="teacher-attendance.html" class="btn btn-secondary btn-sm"><i data-lucide="user-check"></i> <span data-i18n="t_take_att">Registar Assiduidade</span></a>
+            <a href="teacher-grading.html" class="btn btn-primary btn-sm"><i data-lucide="check-square"></i> <span data-i18n="t_grade_subs">Avaliar Submissões</span></a>
+          </div>
+        </section>
+
+        <section class="stats-grid animate-slide-up stagger-1">
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="t_assigned_courses">Disciplinas Atribuídas</span><div class="stat-icon primary"><i data-lucide="presentation"></i></div></div>
+            <div class="stat-value" id="t-stat-courses" data-count="3">0</div>
+            <div class="stat-meta">Primavera 2026</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="t_total_students">Total de Estudantes</span><div class="stat-icon purple"><i data-lucide="users"></i></div></div>
+            <div class="stat-value" id="t-stat-students" data-count="132">0</div>
+            <div class="stat-meta">Turmas ativas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="t_classes_sched">Aulas Agendadas</span><div class="stat-icon success"><i data-lucide="calendar-days"></i></div></div>
+            <div class="stat-value" id="t-stat-classes" data-count="4">0</div>
+            <div class="stat-meta">Esta semana</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="t_pending_grade">Por Avaliar</span><div class="stat-icon warning"><i data-lucide="clipboard-list"></i></div></div>
+            <div class="stat-value" id="t-stat-grading" data-count="3">0</div>
+            <div class="stat-meta">Submissões</div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid animate-slide-up stagger-2">
+          <div class="stack-20">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header"><div class="card-title-group"><h2 class="card-title" data-i18n="course_perf">Desempenho por Disciplina</h2></div></div>
+                <div class="card-body"><div class="chart-box"><canvas id="teacherPerfChart"></canvas></div></div>
+              </div>
+              <div class="card">
+                <div class="card-header"><div class="card-title-group"><h2 class="card-title" data-i18n="t_grading_title">Avaliação de Submissões</h2></div></div>
+                <div class="card-body"><div class="chart-box"><canvas id="teacherSubChart"></canvas></div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group"><h2 class="card-title" data-i18n="today_schedule">Horário de Hoje</h2></div>
+                <a href="timetable.html" class="btn btn-ghost btn-sm" data-i18n="full_timetable">Horário Completo</a>
+              </div>
+              <div class="card-body"><div class="schedule-list" id="teacher-today-schedule"></div></div>
+            </div>
+          </div>
+
+          <div class="stack-20">
+            <div class="card">
+              <div class="card-header"><div class="card-title-group"><h2 class="card-title" data-i18n="quick_actions">Ações Rápidas</h2></div></div>
+              <div class="card-body">
+                <div class="quick-actions-grid">
+                  <a href="teacher-attendance.html" class="quick-action-btn"><i data-lucide="user-check" style="color:var(--color-success);"></i><span data-i18n="t_take_att">Registar Assiduidade</span></a>
+                  <a href="teacher-assignments.html" class="quick-action-btn"><i data-lucide="clipboard-list" style="color:var(--color-primary);"></i><span data-i18n="t_manage_asg">Gerir Trabalhos</span></a>
+                  <a href="teacher-grading.html" class="quick-action-btn"><i data-lucide="check-square" style="color:var(--color-warning);"></i><span data-i18n="t_grade_subs">Avaliar Submissões</span></a>
+                  <a href="teacher-students.html" class="quick-action-btn"><i data-lucide="users" style="color:var(--color-secondary);"></i><span data-i18n="t_view_students">Ver Estudantes</span></a>
+                  <a href="timetable.html" class="quick-action-btn"><i data-lucide="calendar-days" style="color:var(--color-info);"></i><span data-i18n="qa_view_tt">Ver Horário</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title-group"><h2 class="card-title" data-i18n="recent_announcements">Atividade Recente</h2></div></div>
+              <div class="card-body"><div class="schedule-list" id="teacher-recent-activity"></div></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/teacher.js"></script>
+</body>
+</html>

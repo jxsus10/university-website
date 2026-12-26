@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timetable — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/student.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="tt_title">Horário Académico Semanal</h1>
+            <p id="tt-subtitle" data-i18n="tt_sub_student">Horário semanal de aulas teóricas e práticas (segunda a sábado).</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="badge badge-primary badge-dot" id="today-pill" data-i18n="today">Hoje</span>
+            <button class="btn btn-secondary btn-sm" id="print-tt-btn"><i data-lucide="printer"></i> <span data-i18n="print_schedule">Imprimir Horário</span></button>
+          </div>
+        </div>
+
+        <div class="card animate-slide-up">
+          <div class="card-body timetable-wrapper">
+            <table class="timetable-grid" id="timetable-table"></table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['student', 'teacher']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const jsDay = new Date().getDay(); // 0=Sun, 1=Mon...
+      const todayName = days[jsDay - 1] || 'Monday';
+      document.getElementById('today-pill').textContent = `Today: ${todayName}`;
+      document.getElementById('tt-subtitle').textContent = user.role === 'teacher'
+        ? 'Your Spring 2026 teaching schedule across assigned sections.'
+        : 'Your Spring 2026 enrolled lecture & laboratory timetable.';
+
+      const slots = ['09:00 - 10:30', '10:45 - 12:15', '13:30 - 15:00', '15:15 - 16:45'];
+      const studentEvents = {
+        'Monday|09:00 - 10:30': { code: 'CS-301', title: 'Data Structures', sub: 'Gates 204 • Dr. Sterling', cls: '' },
+        'Monday|13:30 - 15:00': { code: 'CS-345', title: 'Database Systems', sub: 'Innov 305 • Dr. Patel', cls: 'success' },
+        'Tuesday|10:45 - 12:15': { code: 'CS-320', title: 'Operating Systems', sub: 'Turing 102 • Prof. Thorne', cls: 'purple' },
+        'Wednesday|09:00 - 10:30': { code: 'CS-301', title: 'Data Structures', sub: 'Gates 204 • Dr. Sterling', cls: '' },
+        'Wednesday|10:45 - 12:15': { code: 'MATH-240', title: 'Linear Algebra', sub: 'Euler 118 • Dr. Wu', cls: 'warning' },
+        'Thursday|10:45 - 12:15': { code: 'CS-320', title: 'Operating Systems', sub: 'Turing 102 • Prof. Thorne', cls: 'purple' },
+        'Thursday|13:30 - 15:00': { code: 'ENG-210', title: 'Tech Communication', sub: 'Hum 201 • Prof. Brooks', cls: 'info' },
+        'Friday|10:45 - 12:15': { code: 'MATH-240', title: 'Linear Algebra', sub: 'Euler 118 • Dr. Wu', cls: 'warning' },
+        'Friday|13:30 - 15:00': { code: 'CS-345', title: 'Database Systems', sub: 'Innov 305 • Dr. Patel', cls: 'success' },
+        'Saturday|09:00 - 10:30': { code: 'LAB-301', title: 'Algorithms Open Lab', sub: 'Turing 101 • TA Session', cls: 'info' }
+      };
+
+      const teacherEvents = {
+        'Monday|09:00 - 10:30': { code: 'CS-301', title: 'Data Structures (Sec A)', sub: 'Gates 204 • 42 Students', cls: '' },
+        'Monday|10:45 - 12:15': { code: 'CS-205', title: 'Discrete Math (Sec A)', sub: 'Euler 105 • 56 Students', cls: 'warning' },
+        'Tuesday|13:30 - 15:00': { code: 'CS-410', title: 'Distributed Sys (Sec B)', sub: 'Turing 201 • 34 Students', cls: 'purple' },
+        'Wednesday|09:00 - 10:30': { code: 'CS-301', title: 'Data Structures (Sec A)', sub: 'Gates 204 • 42 Students', cls: '' },
+        'Wednesday|15:15 - 16:45': { code: 'OFFICE', title: 'Student Office Hours', sub: 'Gates 312 • Advising', cls: 'success' },
+        'Thursday|13:30 - 15:00': { code: 'CS-410', title: 'Distributed Sys (Sec B)', sub: 'Turing 201 • 34 Students', cls: 'purple' },
+        'Friday|10:45 - 12:15': { code: 'CS-205', title: 'Discrete Math (Sec A)', sub: 'Euler 105 • 56 Students', cls: 'warning' },
+        'Saturday|10:45 - 12:15': { code: 'SEM-400', title: 'Faculty Research Seminar', sub: 'Gates Auditorium', cls: 'info' }
+      };
+
+      const events = user.role === 'teacher' ? teacherEvents : studentEvents;
+
+      const thead = `<thead><tr><th class="timetable-time-col">Time</th>${days.map(d => `<th class="${d === todayName ? 'today-col' : ''}">${d}</th>`).join('')}</tr></thead>`;
+      const tbody = `<tbody>${slots.map(slot => `
+        <tr>
+          <td class="timetable-time-col">${slot}</td>
+          ${days.map(day => {
+            const ev = events[`${day}|${slot}`];
+            const todayCls = day === todayName ? 'today-col' : '';
+            if (!ev) return `<td class="timetable-slot ${todayCls}"></td>`;
+            return `
+              <td class="timetable-slot ${todayCls}">
+                <div class="tt-event ${ev.cls}">
+                  <div>
+                    <div class="tt-event-title">${ev.code} • ${ev.title}</div>
+                  </div>
+                  <div class="tt-event-sub">${ev.sub}</div>
+                </div>
+              </td>
+            `;
+          }).join('')}
+        </tr>
+      `).join('')}</tbody>`;
+
+      document.getElementById('timetable-table').innerHTML = thead + tbody;
+      document.getElementById('print-tt-btn').addEventListener('click', () => window.print());
+      window.PortalUI.refreshIcons();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Dashboard — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/student.css" />
+  <link rel="stylesheet" href="css/staff.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <section class="welcome-banner animate-slide-up">
+          <div class="welcome-info">
+            <h1 id="staff-greeting">Welcome back</h1>
+            <div class="welcome-meta" id="staff-meta"></div>
+          </div>
+          <div class="welcome-actions">
+            <a href="staff-services.html" class="btn btn-secondary btn-sm"><i data-lucide="life-buoy"></i> <span data-i18n="nav_services">Serviços Académicos</span></a>
+            <a href="staff-tasks.html" class="btn btn-primary btn-sm"><i data-lucide="check-circle-2"></i> <span data-i18n="nav_tasks">Tarefas e Aprovações</span></a>
+          </div>
+        </section>
+
+        <section class="stats-grid animate-slide-up stagger-1">
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="s_total_records">Total de Registos</span><div class="stat-icon primary"><i data-lucide="users"></i></div></div>
+            <div class="stat-value" id="s-stat-records" data-count="2480">0</div>
+            <div class="stat-meta">Primavera 2026</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="s_pending_reqs">Pedidos Pendentes</span><div class="stat-icon warning"><i data-lucide="life-buoy"></i></div></div>
+            <div class="stat-value" id="s-stat-requests" data-count="3">0</div>
+            <div class="stat-meta">Em espera</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="s_pending_tasks">Tarefas Pendentes</span><div class="stat-icon purple"><i data-lucide="check-circle-2"></i></div></div>
+            <div class="stat-value" id="s-stat-tasks" data-count="3">0</div>
+            <div class="stat-meta">Serviços Académicos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="s_docs_approval">Docs por Aprovar</span><div class="stat-icon danger"><i data-lucide="file-signature"></i></div></div>
+            <div class="stat-value" id="s-stat-docs" data-count="1">0</div>
+            <div class="stat-meta">Assinatura pendente</div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid animate-slide-up stagger-2">
+          <div class="stack-20">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header"><div class="card-title-group"><h2 class="card-title" data-i18n="s_admin_title">Administração Universitária</h2></div></div>
+                <div class="card-body"><div class="chart-box"><canvas id="staffDeptChart"></canvas></div></div>
+              </div>
+              <div class="card">
+                <div class="card-header"><div class="card-title-group"><h2 class="card-title" data-i18n="s_services_title">Serviços Académicos e Pedidos</h2></div></div>
+                <div class="card-body"><div class="chart-box"><canvas id="staffReqChart"></canvas></div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group"><h2 class="card-title" data-i18n="s_services_title">Serviços Académicos e Pedidos</h2></div>
+                <a href="staff-services.html" class="btn btn-ghost btn-sm" data-i18n="view_all">Ver tudo</a>
+              </div>
+              <div class="card-body"><div class="schedule-list" id="staff-pending-requests"></div></div>
+            </div>
+          </div>
+
+          <div class="stack-20">
+            <div class="card">
+              <div class="card-header"><div class="card-title-group"><h2 class="card-title" data-i18n="quick_actions">Ações Rápidas</h2></div></div>
+              <div class="card-body">
+                <div class="quick-actions-grid">
+                  <a href="staff-administration.html" class="quick-action-btn"><i data-lucide="building-2" style="color:var(--color-primary);"></i><span data-i18n="nav_administration">Administração</span></a>
+                  <a href="staff-services.html" class="quick-action-btn"><i data-lucide="life-buoy" style="color:var(--color-warning);"></i><span data-i18n="nav_services">Serviços Académicos</span></a>
+                  <a href="staff-directory.html" class="quick-action-btn"><i data-lucide="contact" style="color:var(--color-secondary);"></i><span data-i18n="nav_staff_directory">Diretório de Pessoal</span></a>
+                  <a href="documents.html" class="quick-action-btn"><i data-lucide="folder-open" style="color:var(--color-info);"></i><span data-i18n="nav_documents">Documentos</span></a>
+                  <a href="staff-tasks.html" class="quick-action-btn"><i data-lucide="check-circle-2" style="color:var(--color-success);"></i><span data-i18n="nav_tasks">Tarefas e Aprovações</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group"><h2 class="card-title" data-i18n="s_tasks_title">Tarefas e Aprovações</h2></div>
+                <a href="staff-tasks.html" class="btn btn-ghost btn-sm" data-i18n="all_tasks">Ver Todos</a>
+              </div>
+              <div class="card-body"><div class="schedule-list" id="staff-pending-approvals"></div></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>

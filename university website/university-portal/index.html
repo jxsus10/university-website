@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar Sessão — PORTAL UNIVERSITÁRIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      background: var(--bg-app);
+    }
+
+    .auth-hero {
+      background: linear-gradient(145deg, #0B1120 0%, #101828 45%, #1D2B53 100%);
+      color: #FFFFFF;
+      padding: 48px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-hero::before {
+      content: '';
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82, 107, 255, 0.28), transparent 70%);
+      top: -100px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .auth-hero::after {
+      content: '';
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(121, 88, 232, 0.22), transparent 70%);
+      bottom: -90px;
+      left: -80px;
+      pointer-events: none;
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 1;
+    }
+
+    .auth-hero-body {
+      max-width: 480px;
+      z-index: 1;
+    }
+
+    .auth-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #C7D2FE;
+      margin-bottom: 20px;
+    }
+
+    .auth-hero-body h1 {
+      font-size: 2.35rem;
+      line-height: 1.18;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.03em;
+    }
+
+    .auth-hero-body p {
+      color: #CBD5E1;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .auth-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      z-index: 1;
+    }
+
+    .auth-feature-item {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .auth-feature-item strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .auth-feature-item span {
+      font-size: 0.76rem;
+      color: #94A3B8;
+    }
+
+    .auth-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 28px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 500px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 34px 32px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeSlideUp 0.35s ease-out;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+
+    .role-card {
+      padding: 14px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface-subtle);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .role-card:hover {
+      border-color: rgba(82, 107, 255, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .role-card.selected {
+      border-color: var(--color-primary);
+      background: var(--color-primary-soft);
+      box-shadow: 0 0 0 3px rgba(82, 107, 255, 0.14);
+    }
+
+    .role-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .role-card.selected .role-icon {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .role-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .role-desc {
+      font-size: 0.69rem;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+    }
+
+    .password-toggle:hover {
+      color: var(--text-primary);
+    }
+
+    .auth-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin: 4px 0 6px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .auth-error {
+      display: none;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--color-danger-soft);
+      color: var(--color-danger-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .auth-error.visible {
+      display: block;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .demo-box {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-subtle);
+      border: 1px dashed var(--border-color);
+      font-size: 0.78rem;
+    }
+
+    .demo-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .btn.loading .spinner {
+      display: inline-block;
+    }
+
+    @media (max-width: 960px) {
+      .auth-page {
+        grid-template-columns: 1fr;
+      }
+      .auth-hero {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .role-grid {
+        grid-template-columns: 1fr;
+      }
+      .auth-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Left Branding Panel -->
+    <aside class="auth-hero">
+      <div class="auth-brand">
+        <img src="assets/icons/logo.svg" alt="University Portal Logo" width="42" height="42" />
+        <div>
+          <div style="font-weight:800;font-size:1.1rem;letter-spacing:0.03em;" data-i18n="brand_full">PORTAL UNIVERSITÁRIO</div>
+          <div style="font-size:0.78rem;color:#94A3B8;" data-i18n="portal_sub">Gestão Académica e do Campus</div>
+        </div>
+      </div>
+
+      <div class="auth-hero-body">
+        <div class="auth-hero-pill">
+          <i data-lucide="sparkles" style="width:14px;height:14px;"></i>
+          <span data-i18n="hero_pill">Plataforma Unificada Primavera 2026</span>
+        </div>
+        <h1 data-i18n="hero_title">Um espaço inteligente para estudantes, docentes e funcionários.</h1>
+        <p data-i18n="hero_desc">
+          Aceda a disciplinas, assiduidade em tempo real, avaliações, avisos do campus e fluxos administrativos num único portal.
+        </p>
+      </div>
+
+      <div class="auth-features">
+        <div class="auth-feature-item">
+          <strong data-i18n="portal_student">Portal do Estudante</strong>
+          <span data-i18n="feat_student_desc">Média, disciplinas, horário e propinas</span>
+        </div>
+        <div class="auth-feature-item">
+          <strong data-i18n="portal_teacher">Portal do Docente</strong>
+          <span data-i18n="feat_teacher_desc">Turmas, assiduidade e avaliações</span>
+        </div>
+        <div class="auth-feature-item">
+          <strong data-i18n="portal_staff">Portal de Serviços</strong>
+          <span data-i18n="feat_staff_desc">Registos, pedidos e aprovações</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Login Form Panel -->
+    <main class="auth-panel" style="flex-direction:column;justify-content:space-between;">
+      <div style="width:100%;max-width:500px;margin:auto 0;">
+      <div class="auth-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <h2 style="font-size:1.45rem;" data-i18n="login_title">Iniciar Sessão no Portal</h2>
+            <p class="text-sm text-muted" style="margin-top:4px;" data-i18n="login_subtitle">Selecione o seu tipo de conta para continuar</p>
+          </div>
+          <button type="button" class="icon-btn" id="login-theme-btn" title="Toggle Theme">
+            <i data-lucide="moon"></i>
+          </button>
+        </div>
+
+        <!-- Selectable Role Cards -->
+        <div class="role-grid" role="radiogroup" aria-label="Select Account Role">
+          <button type="button" class="role-card selected" data-role="student" aria-pressed="true">
+            <div class="role-icon"><i data-lucide="book-open-check" style="width:19px;height:19px;"></i></div>
+            <div class="role-title" data-i18n="card_student_title">ESTUDANTE</div>
+            <div class="role-desc" data-i18n="card_student_desc">Informação académica e serviços</div>
+          </button>
+          <button type="button" class="role-card" data-role="teacher" aria-pressed="false">
+            <div class="role-icon"><i data-lucide="graduation-cap" style="width:19px;height:19px;"></i></div>
+            <div class="role-title" data-i18n="card_teacher_title">DOCENTE</div>
+            <div class="role-desc" data-i18n="card_teacher_desc">Turmas, assiduidade e notas</div>
+          </button>
+          <button type="button" class="role-card" data-role="staff" aria-pressed="false">
+            <div class="role-icon"><i data-lucide="briefcase" style="width:19px;height:19px;"></i></div>
+            <div class="role-title" data-i18n="card_staff_title">FUNCIONÁRIO</div>
+            <div class="role-desc" data-i18n="card_staff_desc">Administração e pedidos</div>
+          </button>
+        </div>
+
+        <div class="auth-error" id="auth-error" role="alert"></div>
+
+        <form id="login-form" class="stack-20" style="gap:14px;" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="user-id" id="id-label">N.º de Estudante</label>
+            <input type="text" id="user-id" class="form-control" placeholder="ex. STU2026001" required autocomplete="username" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="user-password" data-i18n="password">Palavra-passe</label>
+            <div class="password-wrap">
+              <input type="password" id="user-password" class="form-control" data-i18n-placeholder="password_ph" placeholder="Introduza a sua palavra-passe" required autocomplete="current-password" style="padding-right:42px;" />
+              <button type="button" class="password-toggle" id="toggle-password-btn" aria-label="Show or hide password">
+                <i data-lucide="eye" style="width:18px;height:18px;"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember-me" checked />
+              <span data-i18n="remember_me">Manter sessão iniciada</span>
+            </label>
+            <button type="button" id="forgot-password-btn" class="font-semibold" style="color:var(--color-primary);" data-i18n="forgot_password">Esqueceu a palavra-passe?</button>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary btn-lg" style="width:100%;">
+            <span class="spinner"></span>
+            <span id="login-btn-text">Entrar no Portal do Estudante</span>
+          </button>
+        </form>
+
+        <!-- Demo Credentials Box -->
+        <div class="demo-box">
+          <div class="demo-box-header">
+            <strong style="color:var(--text-primary);"><span data-i18n="demo_account">Conta de Demonstração</span> (<span id="demo-role-name">Estudante</span>)</strong>
+            <button type="button" id="fill-demo-btn" class="btn btn-secondary btn-sm" data-i18n="autofill">Preencher</button>
+          </div>
+          <div class="text-muted" id="demo-credentials-text">
+            ID: <code>STU2026001</code> &nbsp;•&nbsp; <span data-i18n="password">Palavra-passe</span>: <code>Student123</code>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <footer class="app-footer" id="login-footer" style="width:100%;max-width:500px;margin-top:20px;border-radius:14px;border:1px solid var(--border-color);"></footer>
+    </main>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-backdrop" id="forgot-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="reset_title">Repor Palavra-passe</h3>
+        <button class="modal-close" data-close-modal="forgot-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-sm text-muted" style="margin-bottom:14px;" data-i18n="reset_desc">
+          Introduza o seu N.º Universitário ou e-mail institucional para receber uma ligação simulada de reposição.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="reset-email" data-i18n="reset_label">N.º Universitário ou E-mail</label>
+          <input type="text" id="reset-email" class="form-control" placeholder="ex. STU2026001" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="forgot-modal" data-i18n="cancel">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="send-reset-btn" data-i18n="send_reset">Enviar Ligação</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script>
+    // Redirect if already authenticated
+    window.PortalAuth.redirectIfAuthenticated();
+
+    // Render login footer with PT-PT / EN-US switcher
+    const loginFooter = document.getElementById('login-footer');
+    if (loginFooter && window.PortalI18n) {
+      loginFooter.innerHTML = window.PortalI18n.buildFooterHtml();
+      window.PortalI18n.bindLanguageButtons(loginFooter);
+    }
+
+    const tr = window.PortalI18n.t;
+    let selectedRole = 'student';
+    const roleMeta = {
+      student: { label: tr('id_student'), placeholder: 'ex. STU2026001', btn: tr('btn_login_student'), id: 'STU2026001', pass: 'Student123', title: tr('role_student') },
+      teacher: { label: tr('id_teacher'), placeholder: 'ex. TCH2026001', btn: tr('btn_login_teacher'), id: 'TCH2026001', pass: 'Teacher123', title: tr('role_teacher') },
+      staff: { label: tr('id_staff'), placeholder: 'ex. STF2026001', btn: tr('btn_login_staff'), id: 'STF2026001', pass: 'Staff123', title: tr('role_staff') }
+    };
+
+    const roleCards = document.querySelectorAll('.role-card');
+    const idLabel = document.getElementById('id-label');
+    const idInput = document.getElementById('user-id');
+    const passInput = document.getElementById('user-password');
+    const btnText = document.getElementById('login-btn-text');
+    const demoRoleName = document.getElementById('demo-role-name');
+    const demoCredsText = document.getElementById('demo-credentials-text');
+    const errorBox = document.getElementById('auth-error');
+
+    function updateRoleUI(role) {
+      selectedRole = role;
+      const meta = roleMeta[role];
+      roleCards.forEach(card => {
+        const active = card.dataset.role === role;
+        card.classList.toggle('selected', active);
+        card.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      idLabel.textContent = meta.label;
+      idInput.placeholder = meta.placeholder;
+      btnText.textContent = meta.btn;
+      demoRoleName.textContent = meta.title;
+      demoCredsText.innerHTML = `ID: <code>${meta.id}</code> &nbsp;•&nbsp; Password: <code>${meta.pass}</code>`;
+      errorBox.classList.remove('visible');
+    }
+
+    roleCards.forEach(card => {
+      card.addEventListener('click', () => updateRoleUI(card.dataset.role));
+    });
+    updateRoleUI('student');
+
+    document.getElementById('fill-demo-btn').addEventListener('click', () => {
+      const meta = roleMeta[selectedRole];
+      idInput.value = meta.id;
+      passInput.value = meta.pass;
+      errorBox.classList.remove('visible');
+    });
+
+    document.getElementById('toggle-password-btn').addEventListener('click', () => {
+      const isPass = passInput.type === 'password';
+      passInput.type = isPass ? 'text' : 'password';
+    });
+
+    document.getElementById('login-theme-btn').addEventListener('click', () => {
+      window.PortalData.toggleTheme();
+    });
+
+    document.getElementById('forgot-password-btn').addEventListener('click', () => {
+      window.PortalUI.openModal('forgot-modal');
+    });
+
+    document.getElementById('send-reset-btn').addEventListener('click', () => {
+      const val = document.getElementById('reset-email').value.trim();
+      if (!val) {
+        window.PortalUI.showToast('Missing Input', 'Please enter your University ID or email.', 'warning');
+        return;
+      }
+      window.PortalUI.closeModal('forgot-modal');
+      window.PortalUI.showToast('Reset Link Sent', `Simulated recovery instructions dispatched for ${val}.`, 'success');
+    });
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorBox.classList.remove('visible');
+      const submitBtn = document.getElementById('login-submit-btn');
+      submitBtn.classList.add('loading');
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        const res = window.PortalAuth.login(
+          selectedRole,
+          idInput.value,
+          passInput.value,
+          document.getElementById('remember-me').checked
+        );
+
+        if (!res.ok) {
+          submitBtn.classList.remove('loading');
+          submitBtn.disabled = false;
+          errorBox.textContent = res.error;
+          errorBox.classList.add('visible');
+          return;
+        }
+        window.location.href = res.redirect;
+      }, 450);
+    });
+  </script>
+</body>
+</html>

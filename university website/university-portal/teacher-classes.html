@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Classes — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/teacher.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="t_classes_title">As Minhas Turmas</h1>
+            <p data-i18n="t_classes_sub">Disciplinas atribuídas, turmas, n.º de alunos e salas.</p>
+          </div>
+        </div>
+        <div class="grid-3" id="teacher-classes-grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="class-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="class-modal-title">Course Details</h3>
+        <button class="modal-close" data-close-modal="class-modal">&times;</button>
+      </div>
+      <div class="modal-body" id="class-modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal="class-modal">Close</button>
+        <a href="teacher-attendance.html" class="btn btn-primary">Take Attendance</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['teacher']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const courses = window.PortalData.getPortalData().teacher.courses;
+      document.getElementById('teacher-classes-grid').innerHTML = courses.map(c => `
+        <article class="card card-hover animate-slide-up">
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-primary">${c.code} • ${c.section}</span>
+              <span class="badge badge-neutral">${c.studentsCount} Students</span>
+            </div>
+            <h2 style="font-size:1.05rem;">${c.name}</h2>
+            <p class="text-sm text-muted">${c.description}</p>
+            <div class="text-xs text-muted">${c.schedule} • ${c.room}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border-subtle);">
+              <span class="text-xs">Avg Att: <strong>${c.avgAttendance}%</strong></span>
+              <button class="btn btn-secondary btn-sm open-class-btn" data-code="${c.code}">Open Details</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.open-class-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = courses.find(x => x.code === btn.dataset.code);
+          if (!c) return;
+          document.getElementById('class-modal-title').textContent = `${c.code} — ${c.name}`;
+          document.getElementById('class-modal-body').innerHTML = `
+            <p class="text-sm" style="margin-bottom:14px;">${c.description}</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;background:var(--bg-surface-subtle);border-radius:12px;">
+              <div><div class="text-xs text-muted">Section</div><strong>${c.section}</strong></div>
+              <div><div class="text-xs text-muted">Enrolled</div><strong>${c.studentsCount} Students</strong></div>
+              <div><div class="text-xs text-muted">Schedule</div><strong>${c.schedule}</strong></div>
+              <div><div class="text-xs text-muted">Classroom</div><strong>${c.room}</strong></div>
+            </div>
+          `;
+          window.PortalUI.openModal('class-modal');
+        });
+      });
+    }
+  </script>
+</body>
+</html>

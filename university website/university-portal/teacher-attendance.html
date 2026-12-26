@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Attendance — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/teacher.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="t_att_title">Assiduidade dos Estudantes</h1>
+            <p data-i18n="t_att_sub">Registe presenças diárias por disciplina.</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <select id="att-course-select" class="form-control" style="width:240px;"></select>
+            <button class="btn btn-primary btn-sm" id="save-att-btn"><i data-lucide="save"></i> <span data-i18n="t_save_att">Guardar Assiduidade</span></button>
+          </div>
+        </div>
+
+        <div class="card animate-slide-up">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Student ID</th><th>Name</th><th>Department</th><th>Overall %</th><th>Mark Today</th></tr></thead>
+              <tbody id="teacher-att-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['teacher']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const data = window.PortalData.getPortalData();
+      const select = document.getElementById('att-course-select');
+      select.innerHTML = data.teacher.courses.map(c => `<option value="${c.code}">${c.code} — ${c.name}</option>`).join('');
+
+      function renderRoster() {
+        const courseCode = select.value;
+        const students = data.teacher.students.filter(s => s.courses.includes(courseCode));
+        document.getElementById('teacher-att-body').innerHTML = students.map(s => `
+          <tr>
+            <td><code>${s.id}</code></td>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.dept}</td>
+            <td><span class="badge ${s.attendance >= 85 ? 'badge-success' : 'badge-warning'}">${s.attendance}%</span></td>
+            <td>
+              <div class="attendance-toggle-group">
+                <button type="button" class="att-btn ${s.status === 'present' ? 'active-present' : ''}" data-id="${s.id}" data-val="present">Present</button>
+                <button type="button" class="att-btn ${s.status === 'late' ? 'active-late' : ''}" data-id="${s.id}" data-val="late">Late</button>
+                <button type="button" class="att-btn ${s.status === 'absent' ? 'active-absent' : ''}" data-id="${s.id}" data-val="absent">Absent</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('.att-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const stu = data.teacher.students.find(x => x.id === btn.dataset.id);
+            if (stu) stu.status = btn.dataset.val;
+            renderRoster();
+          });
+        });
+      }
+
+      select.addEventListener('change', renderRoster);
+      document.getElementById('save-att-btn').addEventListener('click', () => {
+        window.PortalData.savePortalData(data);
+        window.PortalUI.showToast('Attendance Saved', `Recorded attendance for ${select.value}.`, 'success');
+      });
+      renderRoster();
+      window.PortalUI.refreshIcons();
+    }
+  </script>
+</body>
+</html>

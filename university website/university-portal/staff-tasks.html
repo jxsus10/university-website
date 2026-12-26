@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasks &amp; Approvals — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/staff.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="s_tasks_title">Tarefas e Aprovações</h1>
+            <p data-i18n="s_tasks_sub">Aprove, rejeite ou conclua processos administrativos pendentes.</p>
+          </div>
+        </div>
+
+        <div class="card animate-slide-up">
+          <div id="staff-tasks-list"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['staff']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const data = window.PortalData.getPortalData();
+      const priMap = { high: 'badge-danger', medium: 'badge-warning', low: 'badge-info' };
+
+      function renderTasks() {
+        document.getElementById('staff-tasks-list').innerHTML = data.staff.tasks.map(t => `
+          <div class="task-item">
+            <div style="flex:1;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+                <span class="badge badge-primary">${t.category}</span>
+                <span class="badge ${priMap[t.priority]}" style="text-transform:capitalize;">${t.priority}</span>
+                <span class="badge ${t.status === 'Approved' || t.status === 'Completed' ? 'badge-success' : t.status === 'Rejected' ? 'badge-danger' : 'badge-warning'}">${t.status}</span>
+              </div>
+              <strong style="font-size:0.98rem;">${t.title}</strong>
+              <div class="text-xs text-muted" style="margin-top:3px;">Requested by ${t.requester} • Due ${window.PortalData.formatDate(t.due)}</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${t.status === 'Pending' ? `
+                <button class="btn btn-success btn-sm task-action-btn" data-id="${t.id}" data-status="Approved">Approve</button>
+                <button class="btn btn-danger btn-sm task-action-btn" data-id="${t.id}" data-status="Rejected">Reject</button>
+              ` : `
+                <button class="btn btn-secondary btn-sm task-action-btn" data-id="${t.id}" data-status="Pending">Reopen</button>
+              `}
+            </div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.task-action-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const t = data.staff.tasks.find(x => x.id === btn.dataset.id);
+            if (t) {
+              t.status = btn.dataset.status;
+              window.PortalData.savePortalData(data);
+              renderTasks();
+              window.PortalUI.showToast('Task Updated', `${t.id} marked as ${t.status}.`, t.status === 'Rejected' ? 'warning' : 'success');
+            }
+          });
+        });
+      }
+      renderTasks();
+    }
+  </script>
+</body>
+</html>

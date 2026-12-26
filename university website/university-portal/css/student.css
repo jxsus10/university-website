@@ -1,0 +1,173 @@
+/* ==========================================================================
+   UNIVERSITY PORTAL — Student Portal Specific Styles
+   ========================================================================== */
+
+/* Schedule & Timeline List */
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.schedule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  transition: all var(--transition-fast);
+}
+
+.schedule-item.current {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.schedule-time {
+  min-width: 96px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.schedule-info {
+  flex: 1;
+}
+
+.schedule-course {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.schedule-meta {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Course Cards */
+.course-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.course-banner {
+  height: 8px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.course-code-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+/* Weekly Timetable Grid */
+.timetable-wrapper {
+  overflow-x: auto;
+}
+
+.timetable-grid {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: separate;
+  border-spacing: 6px;
+}
+
+.timetable-grid th {
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-surface-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.timetable-grid th.today-col {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.timetable-time-col {
+  width: 100px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  vertical-align: middle;
+  background: var(--bg-surface-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 6px;
+}
+
+.timetable-slot {
+  height: 84px;
+  vertical-align: top;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+
+.timetable-slot.today-col {
+  background: rgba(82, 107, 255, 0.03);
+}
+
+.tt-event {
+  height: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-primary-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.76rem;
+}
+
+.tt-event.purple {
+  border-left-color: var(--color-secondary);
+  background: var(--color-secondary-soft);
+}
+
+.tt-event.success {
+  border-left-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.tt-event.warning {
+  border-left-color: var(--color-warning);
+  background: var(--color-warning-soft);
+}
+
+.tt-event.info {
+  border-left-color: var(--color-info);
+  background: var(--color-info-soft);
+}
+
+.tt-event-title {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tt-event-sub {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+/* Chart Container */
+.chart-box {
+  position: relative;
+  height: 260px;
+  width: 100%;
+}

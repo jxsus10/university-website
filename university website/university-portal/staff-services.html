@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Services — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/staff.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="s_services_title">Serviços Académicos e Pedidos</h1>
+            <p data-i18n="s_services_sub">Gerir pedidos de certificados, declarações e atualizações de estado.</p>
+          </div>
+        </div>
+
+        <div class="card animate-slide-up">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Request ID</th><th>Student</th><th>Request Type</th><th>Priority</th><th>Date</th><th>Status</th><th>Update</th></tr></thead>
+              <tbody id="services-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['staff']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const data = window.PortalData.getPortalData();
+      const priMap = { high: 'badge-danger', medium: 'badge-warning', low: 'badge-info' };
+
+      function renderServices() {
+        document.getElementById('services-table-body').innerHTML = data.staff.serviceRequests.map(r => `
+          <tr>
+            <td><code>${r.id}</code></td>
+            <td><strong>${r.studentName}</strong><div class="text-xs text-muted">${r.studentId}</div></td>
+            <td><strong>${r.type}</strong><div class="text-xs text-muted">${r.notes}</div></td>
+            <td><span class="badge ${priMap[r.priority]}" style="text-transform:capitalize;">${r.priority}</span></td>
+            <td>${window.PortalData.formatDate(r.date)}</td>
+            <td><span class="badge ${r.status === 'Completed' ? 'badge-success' : r.status === 'In Review' ? 'badge-primary' : 'badge-warning'}">${r.status}</span></td>
+            <td>
+              <select class="form-control req-status-select" data-id="${r.id}" style="min-width:130px;padding:6px 10px;">
+                <option value="Pending" ${r.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="In Review" ${r.status === 'In Review' ? 'selected' : ''}>In Review</option>
+                <option value="Completed" ${r.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              </select>
+            </td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('.req-status-select').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const req = data.staff.serviceRequests.find(x => x.id === sel.dataset.id);
+            if (req) {
+              req.status = sel.value;
+              window.PortalData.savePortalData(data);
+              renderServices();
+              window.PortalUI.showToast('Request Updated', `${req.id} marked as ${req.status}.`, 'success');
+            }
+          });
+        });
+      }
+      renderServices();
+    }
+  </script>
+</body>
+</html>

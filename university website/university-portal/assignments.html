@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignments — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/student.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="asg_title">Trabalhos Académicos</h1>
+            <p data-i18n="asg_sub">Gerir trabalhos pendentes, consultar prazos e submeter entregas.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="tabs" id="asg-tabs">
+            <button class="tab-btn active" data-filter="all" data-i18n="filter_all">Todos</button>
+            <button class="tab-btn" data-filter="pending" data-i18n="filter_pending">Pendentes</button>
+            <button class="tab-btn" data-filter="submitted" data-i18n="filter_submitted">Submetidos</button>
+          </div>
+          <input type="text" id="asg-search" class="form-control" data-i18n-placeholder="search_placeholder" placeholder="Pesquisar..." style="width:260px;" />
+        </div>
+
+        <div class="grid-2" id="assignments-list"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Simulated Submission Modal -->
+  <div class="modal-backdrop" id="submit-asg-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="submit-modal-title">Submit Assignment</h3>
+        <button class="modal-close" data-close-modal="submit-asg-modal">&times;</button>
+      </div>
+      <form id="submit-asg-form">
+        <div class="modal-body stack-20" style="gap:14px;">
+          <input type="hidden" id="submit-asg-id" />
+          <div class="form-group">
+            <label class="form-label" for="submit-file-name">Attachment Filename (Simulated)</label>
+            <input type="text" id="submit-file-name" class="form-control" value="assignment_submission_v1.pdf" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="submit-notes">Submission Notes</label>
+            <textarea id="submit-notes" class="form-control" placeholder="Add comments or repository link for your instructor..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="submit-asg-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Submission</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['student']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      let currentFilter = 'all';
+
+      function renderAssignments() {
+        const data = window.PortalData.getPortalData();
+        const q = document.getElementById('asg-search').value.trim().toLowerCase();
+        const list = data.student.assignments.filter(a => {
+          const matchTab = currentFilter === 'all' || a.status === currentFilter;
+          const matchQ = a.title.toLowerCase().includes(q) || a.courseCode.toLowerCase().includes(q) || a.courseName.toLowerCase().includes(q);
+          return matchTab && matchQ;
+        });
+
+        const container = document.getElementById('assignments-list');
+        if (!list.length) {
+          container.innerHTML = '<div class="card empty-state" style="grid-column:1/-1;">No assignments found for this filter.</div>';
+          return;
+        }
+
+        const priBadge = { high: 'badge-danger', medium: 'badge-warning', low: 'badge-info' };
+        container.innerHTML = list.map(a => `
+          <article class="card card-hover animate-slide-up">
+            <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span class="badge badge-primary">${a.courseCode} • ${a.courseName}</span>
+                <span class="badge ${a.status === 'submitted' ? 'badge-success' : priBadge[a.priority]}" style="text-transform:capitalize;">
+                  ${a.status === 'submitted' ? 'Submitted' : a.priority + ' priority'}
+                </span>
+              </div>
+              <h2 style="font-size:1.05rem;">${a.title}</h2>
+              <p class="text-sm text-muted">${a.description}</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border-subtle);">
+                <div class="text-xs text-muted">
+                  ${a.status === 'submitted'
+                    ? `Submitted on <strong>${window.PortalData.formatDate(a.submittedAt)}</strong>`
+                    : `Due <strong>${window.PortalData.formatDate(a.dueDate)}</strong>`}
+                </div>
+                ${a.status === 'pending'
+                  ? `<button class="btn btn-primary btn-sm open-submit-btn" data-id="${a.id}"><i data-lucide="upload"></i> Submit Work</button>`
+                  : `<span class="badge badge-success badge-dot">Completed</span>`}
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.open-submit-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const asg = data.student.assignments.find(x => x.id === btn.dataset.id);
+            if (!asg) return;
+            document.getElementById('submit-asg-id').value = asg.id;
+            document.getElementById('submit-modal-title').textContent = `Submit: ${asg.title}`;
+            document.getElementById('submit-notes').value = '';
+            window.PortalUI.openModal('submit-asg-modal');
+          });
+        });
+        window.PortalUI.refreshIcons();
+      }
+
+      document.querySelectorAll('#asg-tabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#asg-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.filter;
+          renderAssignments();
+        });
+      });
+
+      document.getElementById('asg-search').addEventListener('input', renderAssignments);
+
+      document.getElementById('submit-asg-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('submit-asg-id').value;
+        const fileName = document.getElementById('submit-file-name').value.trim();
+        const notes = document.getElementById('submit-notes').value.trim();
+        const data = window.PortalData.getPortalData();
+        const target = data.student.assignments.find(a => a.id === id);
+        if (target) {
+          target.status = 'submitted';
+          target.submittedAt = new Date().toISOString().slice(0, 10);
+          target.submissionNote = `${fileName}${notes ? ' — ' + notes : ''}`;
+          window.PortalData.savePortalData(data);
+        }
+        window.PortalUI.closeModal('submit-asg-modal');
+        window.PortalUI.showToast('Assignment Submitted', `${fileName} uploaded successfully.`, 'success');
+        renderAssignments();
+      });
+
+      renderAssignments();
+    }
+  </script>
+</body>
+</html>

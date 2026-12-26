@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grading — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/teacher.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="t_grading_title">Avaliação de Submissões</h1>
+            <p data-i18n="t_grading_sub">Reveja entregas, atribua notas e publique comentários.</p>
+          </div>
+          <select id="grade-course-filter" class="form-control" style="width:220px;">
+            <option value="ALL" data-i18n="filter_all">Todos</option>
+          </select>
+        </div>
+
+        <div class="card animate-slide-up">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Student</th><th>Course</th><th>Submitted</th><th>Marks (/100)</th><th>Feedback</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="grading-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['teacher']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const data = window.PortalData.getPortalData();
+      const filterEl = document.getElementById('grade-course-filter');
+      data.teacher.courses.forEach(c => {
+        filterEl.innerHTML += `<option value="${c.code}">${c.code} — ${c.name}</option>`;
+      });
+
+      function renderGrading() {
+        const course = filterEl.value;
+        const list = data.teacher.submissions.filter(s => course === 'ALL' || s.courseCode === course);
+        document.getElementById('grading-table-body').innerHTML = list.map(s => `
+          <tr>
+            <td><strong>${s.studentName}</strong><div class="text-xs text-muted">${s.studentId}</div></td>
+            <td><span class="badge badge-primary">${s.courseCode}</span></td>
+            <td>${window.PortalData.formatDate(s.submittedAt)}</td>
+            <td><input type="number" min="0" max="100" class="form-control grade-input" id="marks-${s.id}" value="${s.marks ?? ''}" placeholder="0-100" /></td>
+            <td><input type="text" class="form-control" id="fb-${s.id}" value="${s.feedback || ''}" placeholder="Add feedback..." style="min-width:180px;" /></td>
+            <td><span class="badge ${s.status === 'Graded' ? 'badge-success' : 'badge-warning'}">${s.status}</span></td>
+            <td><button class="btn btn-primary btn-sm save-grade-btn" data-id="${s.id}">Save</button></td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('.save-grade-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const marksVal = document.getElementById(`marks-${id}`).value;
+            const fbVal = document.getElementById(`fb-${id}`).value.trim();
+            if (marksVal === '' || marksVal < 0 || marksVal > 100) {
+              window.PortalUI.showToast('Invalid Marks', 'Please enter a score between 0 and 100.', 'warning');
+              return;
+            }
+            const sub = data.teacher.submissions.find(x => x.id === id);
+            if (sub) {
+              sub.marks = Number(marksVal);
+              sub.feedback = fbVal;
+              sub.status = 'Graded';
+              window.PortalData.savePortalData(data);
+              renderGrading();
+              window.PortalUI.showToast('Grade Recorded', `Saved ${sub.marks}/100 for ${sub.studentName}.`, 'success');
+            }
+          });
+        });
+      }
+
+      filterEl.addEventListener('change', renderGrading);
+      renderGrading();
+    }
+  </script>
+</body>
+</html>

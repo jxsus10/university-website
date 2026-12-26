@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administration — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/staff.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="s_admin_title">Administração Universitária</h1>
+            <p data-i18n="s_admin_sub">Registo pesquisável de estudantes, estados de matrícula e propinas.</p>
+          </div>
+          <input type="text" id="admin-search" class="form-control" data-i18n-placeholder="search_placeholder" placeholder="Pesquisar..." style="width:270px;" />
+        </div>
+
+        <div class="card animate-slide-up">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Student ID</th><th>Name</th><th>Department</th><th>Academic Year</th><th>GPA</th><th>Enrollment</th><th>Fees Status</th></tr></thead>
+              <tbody id="admin-records-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['staff']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const records = window.PortalData.getPortalData().staff.studentRecords;
+
+      function renderRecords(q = '') {
+        const query = q.trim().toLowerCase();
+        const filtered = records.filter(r =>
+          r.id.toLowerCase().includes(query) || r.name.toLowerCase().includes(query) || r.dept.toLowerCase().includes(query)
+        );
+        document.getElementById('admin-records-body').innerHTML = filtered.map(r => `
+          <tr>
+            <td><code>${r.id}</code></td>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.dept}</td>
+            <td>${r.year}</td>
+            <td><strong>${r.gpa.toFixed(2)}</strong></td>
+            <td><span class="badge ${r.enrollment === 'Active' ? 'badge-success' : 'badge-warning'}">${r.enrollment}</span></td>
+            <td><span class="badge ${r.feesStatus === 'Paid' ? 'badge-success' : r.feesStatus === 'Partial' ? 'badge-info' : 'badge-danger'}">${r.feesStatus}</span></td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('admin-search').addEventListener('input', (e) => renderRecords(e.target.value));
+      renderRecords();
+    }
+  </script>
+</body>
+</html>

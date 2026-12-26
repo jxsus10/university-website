@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grades &amp; Results — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/student.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="grades_title">Notas e Histórico Escolar</h1>
+            <p data-i18n="grades_sub">Média acumulada, avaliações contínuas e comparação por semestre.</p>
+          </div>
+          <a href="documents.html" class="btn btn-primary btn-sm"><i data-lucide="download"></i> <span data-i18n="download_transcript">Descarregar Certificado</span></a>
+        </div>
+
+        <div class="stats-grid animate-slide-up" style="margin-bottom:22px;">
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="cgpa">Média Acumulada</span><div class="stat-icon primary"><i data-lucide="award"></i></div></div>
+            <div class="stat-value" id="grades-cgpa">3.84</div>
+            <div class="stat-meta">Quadro de Mérito</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="sem_gpa">Média do Semestre</span><div class="stat-icon success"><i data-lucide="trending-up"></i></div></div>
+            <div class="stat-value">3.88</div>
+            <div class="stat-meta">Primavera 2026</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="credits_completed">Créditos Concluídos</span><div class="stat-icon purple"><i data-lucide="layers"></i></div></div>
+            <div class="stat-value">84 / 120</div>
+            <div class="stat-meta">70%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="avg_score">Nota Média</span><div class="stat-icon info"><i data-lucide="percent"></i></div></div>
+            <div class="stat-value" id="grades-avg">92%</div>
+            <div class="stat-meta">5 disciplinas</div>
+          </div>
+        </div>
+
+        <div class="grid-2 animate-slide-up stagger-1" style="margin-bottom:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title-group"><h2 class="card-title">Semester GPA Comparison</h2><span class="card-subtitle">Historical progression</span></div></div>
+            <div class="card-body"><div class="chart-box"><canvas id="gradesGpaChart"></canvas></div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title-group"><h2 class="card-title">Subject Score Comparison</h2><span class="card-subtitle">Internal + Exam weighted total</span></div></div>
+            <div class="card-body"><div class="chart-box"><canvas id="gradesBarChart"></canvas></div></div>
+          </div>
+        </div>
+
+        <div class="card animate-slide-up stagger-2">
+          <div class="card-header"><div class="card-title-group"><h2 class="card-title">Subject-wise Assessment Breakdown</h2><span class="card-subtitle">Spring 2026</span></div></div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Code</th><th>Course Name</th><th>Credits</th><th>Internal (40)</th><th>Exam (60)</th><th>Total</th><th>Grade</th></tr></thead>
+              <tbody id="grades-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/charts.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['student']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const sData = window.PortalData.getPortalData().student;
+      const avg = Math.round(sData.courses.reduce((s, c) => s + c.score, 0) / sData.courses.length);
+      document.getElementById('grades-cgpa').textContent = sData.gpa.toFixed(2);
+      document.getElementById('grades-avg').textContent = avg + '%';
+
+      window.PortalCharts.renderLineChart('gradesGpaChart', sData.semesters, sData.gpaHistory, 'GPA');
+      window.PortalCharts.renderBarChart('gradesBarChart', sData.courses.map(c => c.code), sData.courses.map(c => c.score), 'Score', sData.courses.map(c => c.color));
+
+      document.getElementById('grades-table-body').innerHTML = sData.courses.map(c => {
+        const internal = Math.round(c.score * 0.4);
+        const exam = c.score - internal;
+        return `
+          <tr>
+            <td><span class="badge badge-primary">${c.code}</span></td>
+            <td><strong>${c.name}</strong><div class="text-xs text-muted">${c.professor}</div></td>
+            <td>${c.credits}</td>
+            <td>${internal} / 40</td>
+            <td>${exam} / 60</td>
+            <td><strong>${c.score}%</strong></td>
+            <td><span class="badge badge-success">${c.grade}</span></td>
+          </tr>
+        `;
+      }).join('');
+      window.PortalUI.refreshIcons();
+    }
+  </script>
+</body>
+</html>

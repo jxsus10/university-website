@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Courses — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/student.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="courses_title">As Minhas Disciplinas</h1>
+            <p data-i18n="courses_sub">Disciplinas inscritas na Primavera 2026, progresso do programa e docentes.</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <input type="text" id="course-filter" class="form-control" data-i18n-placeholder="courses_filter_ph" placeholder="Filtrar por código, nome ou docente..." style="width:260px;" />
+          </div>
+        </div>
+
+        <div class="grid-3" id="courses-grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Course Detail Modal -->
+  <div class="modal-backdrop" id="course-detail-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-primary" id="modal-course-code"></span>
+          <h3 class="modal-title" id="modal-course-name" style="margin-top:6px;"></h3>
+        </div>
+        <button class="modal-close" data-close-modal="course-detail-modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-course-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal="course-detail-modal">Close</button>
+        <a href="assignments.html" class="btn btn-primary">View Course Assignments</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['student']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const data = window.PortalData.getPortalData().student;
+
+      function renderCourses(filter = '') {
+        const q = filter.trim().toLowerCase();
+        const filtered = data.courses.filter(c =>
+          c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || c.professor.toLowerCase().includes(q)
+        );
+        const grid = document.getElementById('courses-grid');
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="card empty-state" style="grid-column:1/-1;">No courses match your search.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(c => {
+          const asgCount = data.assignments.filter(a => a.courseCode === c.code).length;
+          return `
+            <article class="card card-hover course-card animate-slide-up">
+              <div class="course-banner" style="background:${c.color};"></div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:14px;flex:1;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span class="course-code-pill">${c.code}</span>
+                  <span class="badge badge-neutral">${c.credits} Credits</span>
+                </div>
+                <div>
+                  <h2 style="font-size:1.05rem;">${c.name}</h2>
+                  <p class="text-xs text-muted" style="margin-top:4px;">${c.professor} • ${c.room}</p>
+                </div>
+                <p class="text-sm text-muted" style="flex:1;">${c.description}</p>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:6px;">
+                    <span class="text-muted">Syllabus Progress</span>
+                    <strong>${c.progress}%</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width:${c.progress}%;background:${c.color};"></div></div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border-subtle);">
+                  <span class="text-xs text-muted">${asgCount} Assignments</span>
+                  <button class="btn btn-secondary btn-sm view-course-btn" data-code="${c.code}">Course Details</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.view-course-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const course = data.courses.find(c => c.code === btn.dataset.code);
+            if (!course) return;
+            document.getElementById('modal-course-code').textContent = course.code;
+            document.getElementById('modal-course-name').textContent = course.name;
+            document.getElementById('modal-course-body').innerHTML = `
+              <div class="stack-20" style="gap:12px;">
+                <p class="text-sm">${course.description}</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;background:var(--bg-surface-subtle);border-radius:12px;">
+                  <div><div class="text-xs text-muted">Instructor</div><strong>${course.professor}</strong></div>
+                  <div><div class="text-xs text-muted">Classroom</div><strong>${course.room}</strong></div>
+                  <div><div class="text-xs text-muted">Schedule</div><strong>${course.schedule}</strong></div>
+                  <div><div class="text-xs text-muted">Current Grade</div><strong>${course.grade} (${course.score}%)</strong></div>
+                </div>
+              </div>
+            `;
+            window.PortalUI.openModal('course-detail-modal');
+          });
+        });
+      }
+
+      renderCourses();
+      document.getElementById('course-filter').addEventListener('input', (e) => renderCourses(e.target.value));
+    }
+  </script>
+</body>
+</html>

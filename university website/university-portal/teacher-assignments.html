@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment Management — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/teacher.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="t_asg_title">Gestão de Trabalhos</h1>
+            <p data-i18n="t_asg_sub">Crie, edite e acompanhe trabalhos das suas turmas.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="create-asg-btn"><i data-lucide="plus"></i> <span data-i18n="t_create_asg">Criar Trabalho</span></button>
+        </div>
+
+        <div class="grid-3" id="teacher-asg-grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Assignment Modal -->
+  <div class="modal-backdrop" id="teacher-asg-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="t-asg-modal-title">Create Assignment</h3>
+        <button class="modal-close" data-close-modal="teacher-asg-modal">&times;</button>
+      </div>
+      <form id="teacher-asg-form">
+        <div class="modal-body stack-20" style="gap:14px;">
+          <input type="hidden" id="t-asg-id" />
+          <div class="form-group">
+            <label class="form-label" for="t-asg-title">Assignment Title</label>
+            <input type="text" id="t-asg-title" class="form-control" required placeholder="e.g. Dynamic Programming Lab" />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="t-asg-course">Course</label>
+              <select id="t-asg-course" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="t-asg-due">Due Date</label>
+              <input type="date" id="t-asg-due" class="form-control" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="t-asg-desc">Description</label>
+            <textarea id="t-asg-desc" class="form-control" required placeholder="Instructions and grading criteria..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="teacher-asg-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Assignment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['teacher']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const data = window.PortalData.getPortalData();
+      const courseSelect = document.getElementById('t-asg-course');
+      courseSelect.innerHTML = data.teacher.courses.map(c => `<option value="${c.code}">${c.code} — ${c.name}</option>`).join('');
+
+      function renderTeacherAssignments() {
+        document.getElementById('teacher-asg-grid').innerHTML = data.teacher.assignments.map(a => {
+          const pct = Math.round((a.submittedCount / a.totalCount) * 100);
+          return `
+            <article class="card card-hover animate-slide-up">
+              <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="badge badge-primary">${a.courseCode}</span>
+                  <span class="badge ${a.status === 'Active' ? 'badge-success' : 'badge-warning'}">${a.status}</span>
+                </div>
+                <h2 style="font-size:1.05rem;">${a.title}</h2>
+                <p class="text-sm text-muted">${a.description}</p>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:6px;">
+                    <span class="text-muted">Submissions</span>
+                    <strong>${a.submittedCount} / ${a.totalCount} (${pct}%)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border-subtle);">
+                  <span class="text-xs text-muted">Due ${window.PortalData.formatDate(a.dueDate)}</span>
+                  <button class="btn btn-secondary btn-sm edit-asg-btn" data-id="${a.id}">Edit</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.edit-asg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const asg = data.teacher.assignments.find(x => x.id === btn.dataset.id);
+            if (!asg) return;
+            document.getElementById('t-asg-modal-title').textContent = 'Edit Assignment';
+            document.getElementById('t-asg-id').value = asg.id;
+            document.getElementById('t-asg-title').value = asg.title;
+            document.getElementById('t-asg-course').value = asg.courseCode;
+            document.getElementById('t-asg-due').value = asg.dueDate;
+            document.getElementById('t-asg-desc').value = asg.description;
+            window.PortalUI.openModal('teacher-asg-modal');
+          });
+        });
+      }
+
+      document.getElementById('create-asg-btn').addEventListener('click', () => {
+        document.getElementById('t-asg-modal-title').textContent = 'Create Assignment';
+        document.getElementById('teacher-asg-form').reset();
+        document.getElementById('t-asg-id').value = '';
+        window.PortalUI.openModal('teacher-asg-modal');
+      });
+
+      document.getElementById('teacher-asg-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('t-asg-id').value;
+        const payload = {
+          title: document.getElementById('t-asg-title').value.trim(),
+          courseCode: document.getElementById('t-asg-course').value,
+          dueDate: document.getElementById('t-asg-due').value,
+          description: document.getElementById('t-asg-desc').value.trim()
+        };
+        if (id) {
+          const existing = data.teacher.assignments.find(x => x.id === id);
+          if (existing) Object.assign(existing, payload);
+        } else {
+          data.teacher.assignments.unshift({
+            id: 'TA-' + Date.now(),
+            ...payload,
+            submittedCount: 0,
+            totalCount: 40,
+            status: 'Active'
+          });
+        }
+        window.PortalData.savePortalData(data);
+        window.PortalUI.closeModal('teacher-asg-modal');
+        renderTeacherAssignments();
+        window.PortalUI.showToast('Assignment Saved', `${payload.title} saved for ${payload.courseCode}.`, 'success');
+      });
+
+      renderTeacherAssignments();
+      window.PortalUI.refreshIcons();
+    }
+  </script>
+</body>
+</html>

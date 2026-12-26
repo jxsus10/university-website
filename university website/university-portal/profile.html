@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="profile_title">Perfil da Conta</h1>
+            <p data-i18n="profile_sub">Consulte e atualize os seus dados pessoais e institucionais.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid" style="margin-top:0;">
+          <div class="card animate-slide-up">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2 class="card-title">Edit Profile Information</h2>
+                <span class="card-subtitle">Changes are saved locally in your browser session</span>
+              </div>
+            </div>
+            <form id="profile-form" class="card-body stack-20" style="gap:16px;">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="prof-name">Full Name</label>
+                  <input type="text" id="prof-name" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-id">University ID</label>
+                  <input type="text" id="prof-id" class="form-control" disabled />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-email">University Email</label>
+                  <input type="email" id="prof-email" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-phone">Phone Number</label>
+                  <input type="text" id="prof-phone" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-dept">Department</label>
+                  <input type="text" id="prof-dept" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-extra" id="prof-extra-label">Degree Program / Title</label>
+                  <input type="text" id="prof-extra" class="form-control" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-address">Campus / Mailing Address</label>
+                <input type="text" id="prof-address" class="form-control" />
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary"><i data-lucide="save"></i> <span data-i18n="save_profile">Guardar Alterações</span></button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card animate-slide-up stagger-1" style="height:fit-content;">
+            <div class="card-body" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <div class="avatar avatar-lg" id="prof-avatar">UP</div>
+              <div>
+                <h2 id="prof-card-name">User Name</h2>
+                <p class="text-sm text-muted" id="prof-card-role">Role • ID</p>
+              </div>
+              <div style="width:100%;border-top:1px solid var(--border-subtle);padding-top:14px;text-align:left;display:flex;flex-direction:column;gap:8px;" id="prof-summary-meta"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['student', 'teacher', 'staff']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+
+      function populateProfile(u) {
+        document.getElementById('prof-name').value = u.name || '';
+        document.getElementById('prof-id').value = u.id || '';
+        document.getElementById('prof-email').value = u.email || '';
+        document.getElementById('prof-phone').value = u.phone || '';
+        document.getElementById('prof-dept').value = u.department || '';
+        document.getElementById('prof-extra-label').textContent = u.role === 'student' ? 'Degree Program' : 'Job Title';
+        document.getElementById('prof-extra').value = u.role === 'student' ? (u.program || '') : (u.title || '');
+        document.getElementById('prof-address').value = u.address || u.office || '';
+
+        document.getElementById('prof-avatar').textContent = window.PortalData.getInitials(u.name);
+        document.getElementById('prof-card-name').textContent = u.name;
+        document.getElementById('prof-card-role').textContent = `${u.role.toUpperCase()} • ${u.id}`;
+
+        const rows = [
+          ['Department', u.department],
+          ['Semester', u.semester || 'Spring 2026']
+        ];
+        if (u.role === 'student') {
+          rows.push(['Academic Year', u.academicYear || '3rd Year']);
+          rows.push(['Advisor', u.advisor || 'Dr. Marcus Sterling']);
+        } else {
+          rows.push(['Office', u.office || 'Main Campus']);
+        }
+        document.getElementById('prof-summary-meta').innerHTML = rows.map(([k, v]) =>
+          `<div style="display:flex;justify-content:space-between;font-size:0.82rem;"><span class="text-muted">${k}</span><strong>${v}</strong></div>`
+        ).join('');
+      }
+
+      populateProfile(user);
+
+      document.getElementById('profile-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const updates = {
+          name: document.getElementById('prof-name').value.trim(),
+          email: document.getElementById('prof-email').value.trim(),
+          phone: document.getElementById('prof-phone').value.trim(),
+          department: document.getElementById('prof-dept').value.trim()
+        };
+        if (user.role === 'student') {
+          updates.program = document.getElementById('prof-extra').value.trim();
+          updates.address = document.getElementById('prof-address').value.trim();
+        } else {
+          updates.title = document.getElementById('prof-extra').value.trim();
+          updates.office = document.getElementById('prof-address').value.trim();
+        }
+        const saved = window.PortalAuth.saveUserProfile(user.role, updates);
+        populateProfile(saved);
+        window.PortalNav.initNavigation(saved);
+        window.PortalUI.showToast('Profile Saved', 'Your updated profile details are now active.', 'success');
+      });
+    }
+  </script>
+</body>
+</html>

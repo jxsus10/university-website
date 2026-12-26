@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fees &amp; Payments — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="fees_title">Propinas e Pagamentos</h1>
+            <p data-i18n="fees_sub">Resumo financeiro, histórico de prestações e próximos prazos.</p>
+          </div>
+          <span class="badge badge-info">Demo</span>
+        </div>
+
+        <div class="stats-grid animate-slide-up" style="margin-bottom:22px;">
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="total_tuition">Total de Propinas</span><div class="stat-icon primary"><i data-lucide="landmark"></i></div></div>
+            <div class="stat-value" id="fee-total">$18,500</div>
+            <div class="stat-meta">2025–2026</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="amount_paid">Valor Pago</span><div class="stat-icon success"><i data-lucide="check-circle-2"></i></div></div>
+            <div class="stat-value" id="fee-paid">$14,200</div>
+            <div class="stat-meta">76.8%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="outstanding_bal">Saldo em Dívida</span><div class="stat-icon warning"><i data-lucide="alert-circle"></i></div></div>
+            <div class="stat-value" id="fee-balance">$4,300</div>
+            <div class="stat-meta" data-i18n="next_deadline">Próximo Prazo</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="next_deadline">Próximo Prazo</span><div class="stat-icon purple"><i data-lucide="calendar"></i></div></div>
+            <div class="stat-value" style="font-size:1.35rem;" id="fee-due">Jan 15, 2027</div>
+            <div class="stat-meta">5 dias</div>
+          </div>
+        </div>
+
+        <div class="card animate-slide-up stagger-1">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title" data-i18n="payment_history">Histórico de Pagamentos e Faturas</h2>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Invoice ID</th><th>Date</th><th>Description</th><th>Method</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="fees-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['student']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const fees = window.PortalData.getPortalData().student.fees;
+      const balance = fees.totalTuition - fees.amountPaid;
+
+      document.getElementById('fee-total').textContent = '$' + fees.totalTuition.toLocaleString();
+      document.getElementById('fee-paid').textContent = '$' + fees.amountPaid.toLocaleString();
+      document.getElementById('fee-balance').textContent = '$' + balance.toLocaleString();
+      document.getElementById('fee-due').textContent = window.PortalData.formatDate(fees.nextDueDate);
+
+      document.getElementById('fees-table-body').innerHTML = fees.transactions.map(t => `
+        <tr>
+          <td><code>${t.id}</code></td>
+          <td>${window.PortalData.formatDate(t.date)}</td>
+          <td><strong>${t.desc}</strong></td>
+          <td>${t.method}</td>
+          <td><strong>$${t.amount.toLocaleString()}</strong></td>
+          <td><span class="badge ${t.status === 'paid' ? 'badge-success' : 'badge-warning'}">${t.status === 'paid' ? 'Paid' : 'Pending'}</span></td>
+          <td>
+            <button class="btn btn-secondary btn-sm receipt-btn" data-id="${t.id}">
+              <i data-lucide="file-text"></i> ${t.status === 'paid' ? 'Receipt' : 'Invoice'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('.receipt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window.PortalUI.showToast('Statement Ready', `Generated PDF preview for ${btn.dataset.id}.`, 'primary');
+        });
+      });
+      window.PortalUI.refreshIcons();
+    }
+  </script>
+</body>
+</html>

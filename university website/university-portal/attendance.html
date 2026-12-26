@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/student.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="att_title">Registo de Assiduidade</h1>
+            <p data-i18n="att_sub">Acompanhe a assiduidade por disciplina, faltas e tendência mensal.</p>
+          </div>
+          <span class="badge badge-success badge-dot" id="att-status-badge" data-i18n="att_good">Situação Regular (Mínimo 75%)</span>
+        </div>
+
+        <div class="stats-grid animate-slide-up" style="margin-bottom:22px;">
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="att_overall">Assiduidade Global</span><div class="stat-icon success"><i data-lucide="user-check"></i></div></div>
+            <div class="stat-value" id="att-overall">0%</div>
+            <div class="stat-meta">Spring 2026</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="att_attended">Aulas Assistidas</span><div class="stat-icon primary"><i data-lucide="check-circle-2"></i></div></div>
+            <div class="stat-value" id="att-present">0</div>
+            <div class="stat-meta" data-i18n="att_attended">Aulas Assistidas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="att_missed">Aulas Faltadas</span><div class="stat-icon danger"><i data-lucide="x-circle"></i></div></div>
+            <div class="stat-value" id="att-missed">0</div>
+            <div class="stat-meta" data-i18n="att_missed">Aulas Faltadas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><span class="stat-label" data-i18n="att_total">Total Lecionadas</span><div class="stat-icon purple"><i data-lucide="calendar"></i></div></div>
+            <div class="stat-value" id="att-total">0</div>
+            <div class="stat-meta">5 disciplinas</div>
+          </div>
+        </div>
+
+        <div class="grid-2 animate-slide-up stagger-1">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2 class="card-title" data-i18n="att_by_subject">Assiduidade por Disciplina</h2>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="stack-20" id="subject-attendance-list" style="gap:16px;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2 class="card-title" data-i18n="att_monthly">Tendência Mensal de Assiduidade</h2>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="attTrendChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card animate-slide-up stagger-2" style="margin-top:20px;">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title" data-i18n="att_history">Histórico Recente de Assiduidade</h2>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Course</th><th>Session Type</th><th>Instructor</th><th>Status</th></tr></thead>
+              <tbody id="att-history-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/charts.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['student']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+      const courses = window.PortalData.getPortalData().student.courses;
+      const present = courses.reduce((s, c) => s + c.attendanceAttended, 0);
+      const total = courses.reduce((s, c) => s + c.attendanceTotal, 0);
+      const missed = total - present;
+      const pct = total ? Math.round((present / total) * 100) : 0;
+
+      document.getElementById('att-overall').textContent = pct + '%';
+      document.getElementById('att-present').textContent = present;
+      document.getElementById('att-missed').textContent = missed;
+      document.getElementById('att-total').textContent = total;
+
+      document.getElementById('subject-attendance-list').innerHTML = courses.map(c => {
+        const cpct = Math.round((c.attendanceAttended / c.attendanceTotal) * 100);
+        const cls = cpct >= 90 ? 'success' : cpct >= 80 ? '' : 'warning';
+        return `
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.85rem;">
+              <strong>${c.code} • ${c.name}</strong>
+              <span>${c.attendanceAttended}/${c.attendanceTotal} (${cpct}%)</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill ${cls}" style="width:${cpct}%"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      window.PortalCharts.renderLineChart('attTrendChart', ['Sep', 'Oct', 'Nov', 'Dec'], [95, 92, 89, pct], 'Attendance %');
+
+      const history = [
+        { date: '2026-12-26', course: 'CS-301 • Data Structures', type: 'Lecture', prof: 'Dr. Marcus Sterling', status: 'Present' },
+        { date: '2026-12-25', course: 'CS-320 • Operating Systems', type: 'Lab', prof: 'Prof. Linnea Thorne', status: 'Present' },
+        { date: '2026-12-24', course: 'MATH-240 • Linear Algebra', type: 'Lecture', prof: 'Dr. Helena Wu', status: 'Absent' },
+        { date: '2026-12-23', course: 'CS-345 • Database Systems', type: 'Lecture', prof: 'Dr. Aris Patel', status: 'Present' },
+        { date: '2026-12-22', course: 'ENG-210 • Tech Communication', type: 'Seminar', prof: 'Prof. Julian Brooks', status: 'Present' }
+      ];
+
+      document.getElementById('att-history-body').innerHTML = history.map(h => `
+        <tr>
+          <td>${window.PortalData.formatDate(h.date)}</td>
+          <td><strong>${h.course}</strong></td>
+          <td>${h.type}</td>
+          <td>${h.prof}</td>
+          <td><span class="badge ${h.status === 'Present' ? 'badge-success' : 'badge-danger'}">${h.status}</span></td>
+        </tr>
+      `).join('');
+
+      window.PortalUI.refreshIcons();
+    }
+  </script>
+</body>
+</html>

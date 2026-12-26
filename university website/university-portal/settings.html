@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — UNIVERSITY PORTAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1 data-i18n="settings_title">Definições do Portal</h1>
+            <p data-i18n="settings_sub">Personalize a aparência, idioma e dados de demonstração.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card animate-slide-up">
+            <div class="card-header"><div class="card-title-group"><h2 class="card-title" data-i18n="appearance_layout">Aparência e Disposição</h2></div></div>
+            <div class="card-body stack-20" style="gap:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <strong data-i18n="color_theme">Tema de Cores</strong>
+                </div>
+                <div class="tabs">
+                  <button class="tab-btn" id="theme-light-btn" data-i18n="light">Claro</button>
+                  <button class="tab-btn" id="theme-dark-btn" data-i18n="dark">Escuro</button>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border-subtle);">
+                <div>
+                  <strong data-i18n="compact_sidebar">Barra Lateral Compacta</strong>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="toggle-compact-btn" data-i18n="toggle">Alternar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card animate-slide-up stagger-1">
+            <div class="card-header"><div class="card-title-group"><h2 class="card-title" data-i18n="reset_demo">Repor Dados Demo</h2></div></div>
+            <div class="card-body stack-20" style="gap:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <strong data-i18n="reset_demo">Repor Dados Demo</strong>
+                </div>
+                <button class="btn btn-danger btn-sm" id="reset-demo-btn" data-i18n="reset_btn">Repor Dados</button>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border-subtle);">
+                <div>
+                  <strong data-i18n="sign_out">Terminar Sessão</strong>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="settings-logout-btn" data-i18n="logout">Sair</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    const user = window.PortalAuth.requireAuth(['student', 'teacher', 'staff']);
+    if (user) {
+      window.PortalNav.initNavigation(user);
+
+      function syncThemeButtons() {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        document.getElementById('theme-light-btn').classList.toggle('active', current === 'light');
+        document.getElementById('theme-dark-btn').classList.toggle('active', current === 'dark');
+      }
+      syncThemeButtons();
+
+      document.getElementById('theme-light-btn').addEventListener('click', () => {
+        window.PortalData.applyTheme('light');
+        syncThemeButtons();
+        window.PortalUI.showToast('Theme Updated', 'Light mode enabled.');
+      });
+
+      document.getElementById('theme-dark-btn').addEventListener('click', () => {
+        window.PortalData.applyTheme('dark');
+        syncThemeButtons();
+        window.PortalUI.showToast('Theme Updated', 'Dark mode enabled.');
+      });
+
+      document.getElementById('toggle-compact-btn').addEventListener('click', () => {
+        const collapsed = document.body.classList.toggle('sidebar-collapsed');
+        localStorage.setItem('up_sidebar_collapsed', collapsed ? 'true' : 'false');
+        window.PortalUI.showToast('Layout Updated', `Sidebar ${collapsed ? 'collapsed' : 'expanded'}.`);
+      });
+
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        localStorage.removeItem('up_portal_data_v1');
+        window.PortalUI.showToast('Demo Reset', 'Default mock data restored.', 'success');
+      });
+
+      document.getElementById('settings-logout-btn').addEventListener('click', () => window.PortalAuth.logout());
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* ==========================================================================
+   UNIVERSITY PORTAL — Teacher Portal Specific Styles
+   ========================================================================== */
+
+.attendance-toggle-group {
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.att-btn {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  transition: all var(--transition-fast);
+}
+
+.att-btn + .att-btn {
+  border-left: 1px solid var(--border-color);
+}
+
+.att-btn.active-present {
+  background: var(--color-success);
+  color: #FFFFFF;
+}
+
+.att-btn.active-absent {
+  background: var(--color-danger);
+  color: #FFFFFF;
+}
+
+.att-btn.active-late {
+  background: var(--color-warning);
+  color: #FFFFFF;
+}
+
+.grade-input {
+  width: 96px;
+  padding: 6px 10px;
+  text-align: center;
+  font-weight: 600;
+}
